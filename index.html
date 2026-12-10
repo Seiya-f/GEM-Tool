@@ -37,8 +37,32 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,14px) 4px;scrollbar-width:none}
 .tab{flex:none;min-height:42px;padding:0 16px;border:2.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
 .tab[aria-selected=true]{background:var(--yel);transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+/* home grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{position:relative;text-align:left;border:2.5px solid var(--line);border-radius:22px;box-shadow:4px 4px 0 var(--line);padding:16px 14px 14px;min-height:170px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:transform .1s,box-shadow .1s;font:inherit}
+.card:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--line)}
+.card .ttl{font-family:"Mochiy Pop One",sans-serif;font-size:clamp(16px,4.4vw,20px);line-height:1.3;padding-right:30px}
+.card .ds{font-size:13px;line-height:1.5;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .chip{margin-top:auto;align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.card .ic{position:absolute;top:12px;right:12px;width:30px;height:30px;font-size:12px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.k0{background:var(--yel)}.k1{background:#ffd1d9}.k2{background:#c9f0e6}.k3{background:#d6e4ff}.k4{background:#ffe0c2}.k5{background:#eadcff}
+.card.add{background:#fffaf0;border-style:dashed;box-shadow:none;align-items:center;justify-content:center;text-align:center}
+.card.add .ttl{font-size:17px;color:var(--sub)}
+.sublinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+/* points */
+.mypt{background:var(--yel)}
+.mhead{display:flex;align-items:center;gap:8px}.mhead strong{flex:1;text-align:center;font-family:"Mochiy Pop One";font-size:18px}
+.mybox{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:16px;text-align:center;margin:12px 0}
+.big{font-family:"Mochiy Pop One";font-size:clamp(48px,14vw,72px);line-height:1.1;color:var(--red)}.big small{font-size:20px;margin-left:4px;color:var(--ink)}
+.wkpts{display:flex;gap:8px;flex-wrap:wrap}.wkpts span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.ptlist{display:grid;gap:6px;margin-top:10px}.ptlist div{display:flex;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:800}
+.ptlist .me{background:#ffd1d9}
+.mem{display:flex;gap:8px;flex-wrap:wrap}.mem button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;cursor:pointer;color:var(--ink)}
+.mem button[aria-pressed=true]{background:var(--red);color:#fff}
+.who5{display:flex;gap:6px;flex-wrap:wrap;grid-column:2/-1}.who5 span{font-size:12px;font-weight:800;background:#fff6d6;border:1.5px solid var(--line);border-radius:999px;padding:1px 9px}
+.who5 .pt{background:var(--yel)}
 /* ranking */
-.wk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 20px}.wk strong{font-size:18px;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:6px 16px}
+.wk{display:flex;align-items:center;gap:8px;margin:12px 0 20px}.wk .btn{padding:0 14px;flex:none}.wk strong{flex:1;text-align:center;font-size:clamp(13px,3.8vw,17px);white-space:nowrap;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:8px 10px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;max-width:560px;margin:10px auto 26px}
 .pd{text-align:center}.pd .slot{font-family:"Mochiy Pop One";font-size:clamp(17px,4.4vw,26px);white-space:nowrap}.pd .pt{color:var(--sub);font-size:14px;font-weight:800}
 .pd .blk{margin-top:8px;border:3px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;font-family:"Mochiy Pop One";font-size:30px;display:grid;place-items:center}
@@ -81,17 +105,30 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
     <div><h1>GEMチーム施策ボード</h1><div class="who" id="who"></div></div>
     <button class="btn ghost small" id="out">ログアウト</button>
   </div></header>
-  <nav class="tabs" id="tabs"></nav>
+  <section id="vHome" class="band"><div class="wrap">
+    <h2 style="margin-bottom:4px">施策いちらん</h2><p class="muted" style="margin:0 0 16px">カードを押すと中身が開きます</p>
+    <div class="grid" id="grid"></div>
+    <div class="sublinks" id="sublinks"></div>
+  </div></section>
+  <div id="backBar" class="hide" style="padding:14px max(5vw,14px) 0"><div class="wrap"><button class="btn ghost small" id="back">← 施策いちらんへ</button></div></div>
 
-  <section id="vTbr" class="band"><div class="wrap"><div class="panel">
+  <section id="vTbr" class="band"><div class="wrap">
+    <div class="panel mypt">
+      <div class="mhead"><button class="btn ghost small" id="mPrev" aria-label="前の月">←</button><strong id="mLbl"></strong><button class="btn ghost small" id="mNext" aria-label="次の月">→</button></div>
+      <div class="mybox"><div class="muted" style="font-weight:800">あなたの保持ポイント</div><div class="big"><span id="myPt">0</span><small>pt</small></div><div class="muted" id="myRank"></div></div>
+      <div id="myWeeks" class="wkpts"></div>
+      <details style="margin-top:12px"><summary class="muted" style="font-weight:800">みんなのポイント</summary><div id="allPts" class="ptlist"></div></details>
+    </div>
+    <div class="panel">
     <h2>タイム・バトルロワイヤル</h2>
     <p class="muted">30分ごとに「売上 ÷ 人数＝生産性」を出し、OEPE・R2P・TTSと合わせて週ごとに時間帯ランキングをつけます。</p>
     <div class="wk"><button class="btn ghost" id="prev" aria-label="前の週">←</button><strong id="wkl"></strong><button class="btn ghost" id="next" aria-label="次の週">→</button></div>
     <div id="podium" class="podium"></div><div class="floor" id="floor"></div>
     <h3>ランキング</h3>
     <div class="legend"><span><b class="c1"></b>生産性</span><span><b class="c2"></b>OEPE</span><span><b class="c3"></b>R2P</span><span><b class="c4"></b>TTS</span><span>各25点・100点満点</span></div>
+    <p class="muted" style="margin:0 0 10px">週の1位〜5位の時間帯に入っていたクルー全員に <b>5・4・3・2・1pt</b></p>
     <div id="rank" class="rank"></div>
-    <details style="margin-top:14px"><summary class="muted">点数のつけ方</summary><p class="muted">週の中で時間帯（30分枠）ごとに、生産性＝売上合計÷人数合計、OEPE・R2P・TTSは平均秒数を出します。生産性は高いほど、提供時間は短いほど上位。4項目それぞれ順位に応じて最大25点、合計100点です。</p></details>
+    <details style="margin-top:14px"><summary class="muted">点数のつけ方</summary><p class="muted">週の中で時間帯（30分枠）ごとに、生産性＝売上合計÷人数合計、OEPE・R2P・TTSは平均秒数を出します。生産性は高いほど、提供時間は短いほど上位。4項目それぞれ順位に応じて最大25点、合計100点です。週の1位の時間帯に入ったクルーは5pt、2位は4pt…5位は1ptがもらえます（同じ週に複数の上位枠に入ればその分足されます）。週は木曜日がある月のポイントに入ります。</p></details>
 
     </div><div id="tbrForm" class="panel">
       <h3 style="margin:0 0 12px">結果を入力</h3>
@@ -99,6 +136,7 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
         <label>日付<input type="date" id="fDate" required></label>
         <label>時間帯<select id="fSlot"></select></label>
         <label>売上（円）<input type="number" id="fSales" min="0" inputmode="numeric" required></label>
+        <div class="full"><div style="font-size:14px;font-weight:800;margin-bottom:6px">入っていたクルー（タップで選択）</div><div id="fMem" class="mem"></div></div>
         <label>人数<input type="number" id="fCrew" min="0.5" step="0.5" inputmode="decimal" required></label>
         <label>OEPE（秒）<input type="number" id="fOepe" min="0" inputmode="numeric"></label>
         <label>R2P（秒）<input type="number" id="fR2p" min="0" inputmode="numeric"></label>
@@ -107,7 +145,7 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
       </form>
     </div>
     <div class="panel"><h3 style="margin:0 0 10px">この週の記録</h3>
-    <div class="scroll"><table><thead><tr><th>日付</th><th>時間帯</th><th class="n">売上</th><th class="n">人数</th><th class="n">生産性</th><th class="n">OEPE</th><th class="n">R2P</th><th class="n">TTS</th><th>入力者</th><th></th></tr></thead><tbody id="log"></tbody></table></div></div>
+    <div class="scroll"><table><thead><tr><th>日付</th><th>時間帯</th><th class="n">売上</th><th class="n">人数</th><th class="n">生産性</th><th class="n">OEPE</th><th class="n">R2P</th><th class="n">TTS</th><th>クルー</th><th>入力者</th><th></th></tr></thead><tbody id="log"></tbody></table></div></div>
   </div></section>
 
   <section id="vOther" class="band hide"><div class="wrap"><div class="panel">
@@ -119,7 +157,7 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
       <div class="full"><button class="btn">結果を追加</button> <span class="msg" id="nMsg"></span></div>
     </form>
     <div id="notes" class="rank"></div>
-    <p style="margin-top:20px"><button class="del hide" id="delInit">この施策タブを削除</button></p>
+    <p style="margin-top:20px"><button class="del hide" id="delInit">このこの施策を削除</button></p>
   </div></div></section>
 
   <section id="vAdmin" class="band hide"><div class="wrap"><div class="panel">
@@ -133,7 +171,8 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
     </form>
     <div class="scroll" style="margin-top:16px"><table><thead><tr><th>表示名</th><th>ID</th><th>権限</th><th>状態</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
 
-    </div><div class="panel"><h2 style="margin:0 0 12px">施策タブを追加</h2>
+    </div></div></section>
+  <section id="vAdd" class="band hide"><div class="wrap"><div class="panel"><h2 style="margin:0 0 12px">施策を追加</h2>
     <form class="form" id="af">
       <label class="full">施策名<input id="aName" maxlength="40" required></label>
       <label class="full">内容・ルール<textarea id="aDesc" rows="4"></textarea></label>
@@ -171,7 +210,7 @@ const flash=(el,t)=>{$(el).textContent=t;setTimeout(()=>{if($(el).textContent===
 $("fSlot").innerHTML=SLOTS.map(s=>`<option value="${s}">${slotLabel(s)}</option>`).join("");
 {const n=new Date();$("fSlot").value=pad(n.getHours())+":"+(n.getMinutes()<30?"00":"30");$("fDate").value=ymd(n);$("nDate").value=ymd(n)}
 
-let me=null,tbr=[],inits=[],notes=[],users=[],tab="tbr",unsubs=[];
+let me=null,tbr=[],inits=[],notes=[],users=[],tab="home",unsubs=[];
 let wk=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
 const isAdmin=()=>me&&me.role==="admin",canWrite=()=>me&&(me.role==="admin"||me.role==="editor");
 
@@ -195,32 +234,60 @@ onAuthStateChanged(auth,async u=>{
   $("login").classList.add("hide");$("app").classList.remove("hide");
   $("tbrForm").classList.toggle("hide",!canWrite());
   const err=()=>flash("msg","データを読み込めませんでした");
-  unsubs.push(onSnapshot(collection(fs,"tbr"),s=>{tbr=s.docs.map(d=>({...d.data(),id:d.id}));renderTbr()},err));
+  unsubs.push(onSnapshot(collection(fs,"tbr"),s=>{tbr=s.docs.map(d=>({...d.data(),id:d.id}));renderTbr();if(tab==="home")renderTabs()},err));
   unsubs.push(onSnapshot(collection(fs,"inits"),s=>{inits=s.docs.map(d=>({...d.data(),id:d.id}));renderTabs()},err));
-  unsubs.push(onSnapshot(collection(fs,"notes"),s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));if(tab.startsWith("i"))renderOther()},err));
-  if(isAdmin())unsubs.push(onSnapshot(collection(fs,"users"),s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));renderUsers()},()=>{}));
+  unsubs.push(onSnapshot(collection(fs,"notes"),s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));renderTabs()},err));
+  unsubs.push(onSnapshot(collection(fs,"users"),s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));if(isAdmin())renderUsers();renderTbr()},()=>{}));
   renderTabs();renderTbr();
 });
 
-/* ---- tabs ---- */
+/* ---- home / navigation ---- */
+const crown=()=>{const L=score(weekRows());return L.length?`👑 ${L[0].slot}`:"今週の記録なし"};
 function renderTabs(){
-  const t=[{id:"tbr",name:"タイム・バトルロワイヤル"},...inits.slice().sort((a,b)=>(a.at||0)-(b.at||0)).map(i=>({id:i.id,name:i.name}))];
-  if(isAdmin())t.push({id:"admin",name:"管理"});
-  t.push({id:"me",name:"パスワード"});
-  if(!t.some(x=>x.id===tab))tab="tbr";
-  $("tabs").innerHTML=t.map(x=>`<button class="tab" data-t="${esc(x.id)}" aria-selected="${x.id===tab}">${esc(x.name)}</button>`).join("");
-  $("vTbr").classList.toggle("hide",tab!=="tbr");$("vAdmin").classList.toggle("hide",tab!=="admin");$("vMe").classList.toggle("hide",tab!=="me");
-  $("vOther").classList.toggle("hide",!tab.startsWith("i"));if(tab.startsWith("i"))renderOther();
+  if(!["home","tbr","admin","me","add"].includes(tab)&&!inits.some(i=>i.id===tab))tab="home";
+  const list=inits.slice().sort((a,b)=>(a.at||0)-(b.at||0));
+  $("grid").innerHTML=[`<button class="card k0" data-t="tbr"><span class="ic">▶</span><span class="ttl">タイム・バトルロワイヤル</span><span class="ds">30分ごとの生産性とOEPE・R2P・TTSで週間ランキング</span><span class="chip">${esc(crown())}</span></button>`,
+    ...list.map((i,n)=>{const c=notes.filter(x=>x.init===i.id).length;return `<button class="card k${(n%5)+1}" data-t="${esc(i.id)}"><span class="ic">▶</span><span class="ttl">${esc(i.name)}</span><span class="ds">${esc(i.desc||"")}</span><span class="chip">結果 ${c}件</span></button>`}),
+    isAdmin()?`<button class="card add" data-t="add"><span class="ttl">＋ 施策を追加</span></button>`:""].join("");
+  $("sublinks").innerHTML=(isAdmin()?`<button class="btn ghost small" data-t="admin">メンバー管理</button>`:"")+`<button class="btn ghost small" data-t="me">パスワード変更</button>`;
+  const show=(id,on)=>$(id).classList.toggle("hide",!on);
+  show("vHome",tab==="home");show("backBar",tab!=="home");show("vTbr",tab==="tbr");show("vAdmin",tab==="admin");show("vAdd",tab==="add");show("vMe",tab==="me");
+  const other=inits.some(i=>i.id===tab);show("vOther",other);if(other)renderOther();
 }
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){tab=b.dataset.t;renderTabs()}});
+const go=t=>{tab=t;renderTabs();window.scrollTo(0,0)};
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
+$("sublinks").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
+$("back").onclick=()=>go("home");
 
 /* ---- time battle royale ---- */
-function weekRows(){const a=ymd(wk),e=new Date(wk);e.setDate(e.getDate()+6);const b=ymd(e);return tbr.filter(r=>r.date>=a&&r.date<=b)}
+function rowsOf(start){const a=ymd(start),e=new Date(start);e.setDate(e.getDate()+6);const b=ymd(e);return tbr.filter(r=>r.date>=a&&r.date<=b)}
+function weekRows(){return rowsOf(wk)}
+const PTS=[5,4,3,2,1];
+function weekPoints(start){const L=score(rowsOf(start)),m={};L.slice(0,5).forEach((x,i)=>x.members.forEach(u=>m[u]=(m[u]||0)+PTS[i]));return m}
+const uname=u=>(users.find(x=>x.uid===u)||{}).name||"（退職など）";
+let mon=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})();
+function monthWeeks(m){const out=[],d=new Date(m);d.setDate(d.getDate()-((d.getDay()+6)%7));
+  for(;;){const th=new Date(d);th.setDate(th.getDate()+3);if(th.getFullYear()*12+th.getMonth()>m.getFullYear()*12+m.getMonth())break;
+    if(th.getMonth()===m.getMonth())out.push(new Date(d));d.setDate(d.getDate()+7)}return out}
+function renderPoints(){
+  $("mLbl").textContent=`${mon.getFullYear()}年${mon.getMonth()+1}月`;
+  const ws=monthWeeks(mon),tot={},mine=[];
+  ws.forEach(w=>{const p=weekPoints(w);for(const u in p)tot[u]=(tot[u]||0)+p[u];mine.push([w,p[me.uid]||0])});
+  $("myPt").textContent=tot[me.uid]||0;
+  const L=Object.entries(tot).sort((a,b)=>b[1]-a[1]);const r=L.findIndex(x=>x[0]===me.uid);
+  $("myRank").textContent=r>=0?`今月 ${L.length}人中 ${r+1}位`:"まだポイントがありません。上位の時間帯に入ってゲット！";
+  const now=new Date();
+  $("myWeeks").innerHTML=mine.map(([w,p])=>{const e=new Date(w);e.setDate(e.getDate()+6);const cur=now>=w&&now<=new Date(e.getTime()+864e5);
+    return `<span>${w.getMonth()+1}/${w.getDate()}週 ${p}pt${cur?"（集計中）":""}</span>`}).join("");
+  $("allPts").innerHTML=L.length?L.map(([u,p],i)=>`<div class="${u===me.uid?"me":""}"><span>${i+1}. ${esc(uname(u))}</span><span>${p}pt</span></div>`).join(""):'<p class="muted">まだ誰もポイントがありません</p>';
+}
+$("mPrev").onclick=()=>{mon.setMonth(mon.getMonth()-1);renderPoints()};
+$("mNext").onclick=()=>{mon.setMonth(mon.getMonth()+1);renderPoints()};
 function score(rows){
-  const g={};for(const r of rows){const x=g[r.slot]||(g[r.slot]={slot:r.slot,sales:0,crew:0,o:[],r:[],t:[],n:0});x.sales+=+r.sales||0;x.crew+=+r.crew||0;x.n++;
+  const g={};for(const r of rows){const x=g[r.slot]||(g[r.slot]={slot:r.slot,sales:0,crew:0,o:[],r:[],t:[],n:0,mem:new Set()});(r.members||[]).forEach(u=>x.mem.add(u));x.sales+=+r.sales||0;x.crew+=+r.crew||0;x.n++;
     if(r.oepe>0)x.o.push(+r.oepe);if(r.r2p>0)x.r.push(+r.r2p);if(r.tts>0)x.t.push(+r.tts)}
   const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
-  const L=Object.values(g).map(x=>({slot:x.slot,n:x.n,prod:x.crew?x.sales/x.crew:null,oepe:avg(x.o),r2p:avg(x.r),tts:avg(x.t),pts:[0,0,0,0]}));
+  const L=Object.values(g).map(x=>({slot:x.slot,n:x.n,members:[...x.mem],prod:x.crew?x.sales/x.crew:null,oepe:avg(x.o),r2p:avg(x.r),tts:avg(x.t),pts:[0,0,0,0]}));
   [["prod",-1],["oepe",1],["r2p",1],["tts",1]].forEach(([k,dir],i)=>{
     const has=L.filter(x=>x[k]!=null).sort((a,b)=>dir*(a[k]-b[k]));const n=has.length;
     has.forEach((x,j)=>{let r=j;while(r>0&&has[r-1][k]===x[k])r--;x.pts[i]=25*(n-r)/n})});
@@ -239,21 +306,33 @@ function renderTbr(){
     const s=v=>v==null?"—":Math.round(v)+"秒";
     $("rank").innerHTML=L.map((x,i)=>`<div class="row"><div class="no">${i+1}</div><div class="sl">${esc(slotLabel(x.slot))}</div>
       <div class="bar">${x.pts.map((p,j)=>`<i class="c${j+1}" style="width:${p}%"></i>`).join("")}</div><div class="sc">${x.total.toFixed(1)}</div>
-      <div class="det">生産性 ${x.prod==null?"—":yen(x.prod)}／人・OEPE ${s(x.oepe)}・R2P ${s(x.r2p)}・TTS ${s(x.tts)}（${x.n}日分）</div></div>`).join("");
+      <div class="det">生産性 ${x.prod==null?"—":yen(x.prod)}／人・OEPE ${s(x.oepe)}・R2P ${s(x.r2p)}・TTS ${s(x.tts)}（${x.n}日分）</div>
+      ${x.members.length||i<5?`<div class="who5">${i<5?`<span class="pt">+${PTS[i]}pt</span>`:""}${x.members.map(u=>`<span>${esc(uname(u))}</span>`).join("")}</div>`:""}</div>`).join("");
   }
+  renderPoints();renderMem();
   const so=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot));
   $("log").innerHTML=so.length?so.map(r=>`<tr><td>${esc(r.date.slice(5).replace("-","/"))}</td><td>${esc(r.slot)}</td><td class="n">${yen(+r.sales||0)}</td><td class="n">${esc(r.crew)}</td>
     <td class="n">${r.crew>0?yen(r.sales/r.crew):"—"}</td><td class="n">${esc(r.oepe??"—")}</td><td class="n">${esc(r.r2p??"—")}</td><td class="n">${esc(r.tts??"—")}</td>
-    <td>${esc(r.byName||"")}</td><td>${canWrite()?`<button class="del" data-id="${esc(r.id)}">削除</button>`:""}</td></tr>`).join(""):'<tr><td colspan="10" class="muted">記録なし</td></tr>';
+    <td>${esc((r.members||[]).map(uname).join("、"))}</td><td>${esc(r.byName||"")}</td><td>${canWrite()?`<button class="del" data-id="${esc(r.id)}">削除</button>`:""}</td></tr>`).join(""):'<tr><td colspan="11" class="muted">記録なし</td></tr>';
 }
 $("prev").onclick=()=>{wk.setDate(wk.getDate()-7);renderTbr()};
 $("next").onclick=()=>{wk.setDate(wk.getDate()+7);renderTbr()};
+let sel=new Set(),crewTouched=false;
+function renderMem(){const L=users.filter(u=>u.active!==false&&u.id!=="admin").sort((a,b)=>(a.name||"").localeCompare(b.name||"","ja"));
+  $("fMem").innerHTML=L.length?L.map(u=>`<button type="button" data-u="${esc(u.uid)}" aria-pressed="${sel.has(u.uid)}">${esc(u.name)}</button>`).join(""):'<span class="muted">メンバー管理でクルーのアカウントを発行すると、ここに出ます</span>'}
+$("fMem").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b)return;const u=b.dataset.u;sel.has(u)?sel.delete(u):sel.add(u);
+  b.setAttribute("aria-pressed",sel.has(u));if(!crewTouched)$("fCrew").value=sel.size||""});
+$("fCrew").addEventListener("input",()=>crewTouched=$("fCrew").value!=="");
+const loadEntry=()=>{const r=tbr.find(x=>x.id===$("fDate").value+"_"+$("fSlot").value.replace(":",""));
+  if(r){sel=new Set(r.members||[]);$("fSales").value=r.sales??"";$("fCrew").value=r.crew??"";$("fOepe").value=r.oepe??"";$("fR2p").value=r.r2p??"";$("fTts").value=r.tts??"";crewTouched=true;flash("msg","入力済みの記録を読み込みました（上書きできます）")}
+  else{sel=new Set();crewTouched=false;["fSales","fCrew","fOepe","fR2p","fTts"].forEach(i=>$(i).value="")}renderMem()};
+$("fDate").addEventListener("change",loadEntry);$("fSlot").addEventListener("change",loadEntry);
 const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const date=$("fDate").value,slot=$("fSlot").value,id=date+"_"+slot.replace(":","");
-  const d={date,slot,sales:num("fSales"),crew:num("fCrew"),oepe:num("fOepe"),r2p:num("fR2p"),tts:num("fTts"),by:me.uid,byName:me.name,at:Date.now()};
-  try{await setDoc(doc(fs,"tbr",id),d);flash("msg",`${date.slice(5)} ${slot} を保存しました`);["fSales","fCrew","fOepe","fR2p","fTts"].forEach(i=>$(i).value="");
-    const i=SLOTS.indexOf(slot);if(i<SLOTS.length-1)$("fSlot").value=SLOTS[i+1]}
+  const d={date,slot,sales:num("fSales"),crew:num("fCrew"),oepe:num("fOepe"),r2p:num("fR2p"),tts:num("fTts"),members:[...sel],by:me.uid,byName:me.name,at:Date.now()};
+  try{await setDoc(doc(fs,"tbr",id),d);flash("msg",`${date.slice(5)} ${slot} を保存しました`);const i=SLOTS.indexOf(slot);if(i<SLOTS.length-1)$("fSlot").value=SLOTS[i+1];
+    const keep=new Set(sel);loadEntry();if(!tbr.find(x=>x.id===$("fDate").value+"_"+$("fSlot").value.replace(":",""))){sel=keep;$("fCrew").value=sel.size||"";crewTouched=false;renderMem()}}
   catch(err){flash("msg","保存できませんでした（権限を確認してください）")}});
 const confirm2=(b,label,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";const t=b.textContent;b.textContent=label;setTimeout(()=>{b.dataset.ok="";b.textContent=t},3000);return}fn()};
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"tbr",b.dataset.id)).catch(()=>flash("msg","削除できませんでした")))});
@@ -272,7 +351,7 @@ $("nf").addEventListener("submit",async e=>{e.preventDefault();const text=$("nTe
   try{await setDoc(doc(fs,"notes","n"+Date.now().toString(36)),{init:tab,date:$("nDate").value,text,by:me.uid,byName:me.name,at:Date.now()});$("nText").value=""}
   catch(err){flash("nMsg","追加できませんでした")}});
 $("notes").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"notes",b.dataset.n)).catch(()=>{}))});
-$("delInit").addEventListener("click",e=>confirm2(e.currentTarget,"もう一度押すと削除",()=>{deleteDoc(doc(fs,"inits",tab)).catch(()=>{});tab="tbr";renderTabs()}));
+$("delInit").addEventListener("click",e=>confirm2(e.currentTarget,"もう一度押すと削除",()=>{deleteDoc(doc(fs,"inits",tab)).catch(()=>{});go("home")}));
 
 /* ---- admin ---- */
 function renderUsers(){
@@ -292,7 +371,7 @@ $("uf").addEventListener("submit",async e=>{e.preventDefault();
     flash("uMsg",`${name}さんのアカウントを発行しました（ID: ${id}）`);["uId","uName","uPw"].forEach(i=>$(i).value="")}
   catch(err){flash("uMsg",err.code==="auth/email-already-in-use"?"そのIDはもう使われています":err.code==="auth/weak-password"?"パスワードは6文字以上にしてください":"発行できませんでした")}});
 $("af").addEventListener("submit",async e=>{e.preventDefault();const name=$("aName").value.trim();if(!name)return;const id="i"+Date.now().toString(36);
-  try{await setDoc(doc(fs,"inits",id),{name,desc:$("aDesc").value.trim(),at:Date.now()});$("aName").value="";$("aDesc").value="";tab=id;renderTabs()}
+  try{await setDoc(doc(fs,"inits",id),{name,desc:$("aDesc").value.trim(),at:Date.now()});$("aName").value="";$("aDesc").value="";go(id)}
   catch(err){flash("aMsg","追加できませんでした")}});
 
 /* ---- password ---- */
