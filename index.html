@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* 明るくポップ：赤×黄色の掲示板。太い縁取り＋ずらし影のステッカー風カード */
-:root{--bg:#fff6d6;--ink:#2a1a12;--sub:#7a6256;--red:#e4002b;--yel:#ffc72c;--card:#fff;--line:#2a1a12;--mint:#3ec1a6;--blue:#4b8df8}
+:root{--dot:#ffd96b;--bg:#fff6d6;--ink:#2a1a12;--sub:#7a6256;--red:#e4002b;--yel:#ffc72c;--card:#fff;--line:#2a1a12;--mint:#3ec1a6;--blue:#4b8df8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) radial-gradient(#ffd96b 1.6px,transparent 1.8px) 0 0/22px 22px;color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px;color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,4vw,40px) max(5vw,14px)}.wrap{max-width:1080px;margin:0 auto}
 h1,h2,h3{line-height:1.2;margin:0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400}
 h2{font-size:clamp(22px,5vw,30px)}h3{font-size:19px}
@@ -82,13 +82,99 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
 .note>div:first-child{font-family:"Mochiy Pop One"}
 @media (max-width:520px){.row{grid-template-columns:36px 78px minmax(0,1fr) 46px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v2 additions */
+.hero{background:var(--yel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.hero .hi{font-family:"Mochiy Pop One";font-size:clamp(20px,5vw,26px)}
+.hero .bal{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:10px 16px;text-align:center;cursor:pointer;box-shadow:3px 3px 0 var(--line);color:var(--ink);font:inherit}
+.hero .bal b{display:block;font-family:"Mochiy Pop One";font-size:clamp(34px,10vw,48px);line-height:1;color:var(--red)}
+.hero .bal small{font-size:12px;font-weight:800;color:var(--sub)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.bdg{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;font-weight:800;background:#fff;white-space:nowrap}
+.t-pdm{background:#3fb56b;color:#fff}.t-fqm{background:#3b7be0;color:#fff}.t-gem{background:var(--yel);color:var(--ink)}
+.week{display:grid;gap:6px;margin-top:12px}
+.day{display:grid;grid-template-columns:34px 44px minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700}
+.day b{font-family:"Mochiy Pop One";font-size:16px;font-weight:400}.day i{font-style:normal;color:var(--sub);font-size:13px}
+.day.today{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--line);transform:translateX(4px)}.day.today i{color:#fff}
+.todo{margin-top:14px;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:800;display:flex;gap:10px;align-items:center}
+.todo .tag{flex:none;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px}
+.boss{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.boss .face{width:52px;height:52px;border-radius:50%;background:var(--red);border:2.5px solid var(--line);display:grid;place-items:center;color:#fff;font-family:"Mochiy Pop One";font-size:15px}
+.bubble{background:#fff;border:2.5px solid var(--line);border-radius:4px 18px 18px 18px;padding:10px 14px;white-space:pre-wrap}
+.awd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.medal{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;box-shadow:3px 3px 0 var(--line)}
+.medal .m{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-family:"Mochiy Pop One";font-size:13px;background:var(--yel)}
+.medal .m.s{background:#e9e4f5}.medal .m.b{background:#ffb38a}.medal .m.r{background:#ffd1d9}
+.medal .nm{font-weight:800;font-size:17px}.medal .lb{font-size:12px;color:var(--sub);font-weight:800}
+.seg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px}
+.seg button{flex:none;min-height:40px;padding:0 14px;border:2.5px solid var(--line);border-radius:999px;background:#fff;font-weight:800;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mcard{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.mcard .r1{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.mcard .sels{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.mcard select{min-height:40px;border:2px solid var(--line);border-radius:12px;padding:4px 8px;background:#fff;color:var(--ink)}
+.chk{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700}.chk label{display:flex;gap:6px;align-items:center}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.list{display:grid;gap:10px}
+.pens{display:flex;gap:8px;flex-wrap:wrap}
+.pens button{min-height:44px;padding:0 14px;border-radius:14px;border:2.5px solid var(--line);background:#ffd1d9;font-weight:800;cursor:pointer;color:var(--ink);box-shadow:2px 2px 0 var(--line)}
+.hist{display:grid;gap:6px}.hist div{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
+.hist .p{font-family:"Mochiy Pop One";font-size:16px;white-space:nowrap}.plus{color:#1f8a52}.minus{color:var(--red)}
+.qcard{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.qcard .qn{font-family:"Mochiy Pop One";font-size:13px;background:var(--yel);border:2px solid var(--line);border-radius:999px;padding:0 10px;justify-self:start}
+.choices{display:grid;gap:8px}
+.choices label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;cursor:pointer;background:#fffaf0}
+.choices input{width:20px;height:20px;accent-color:var(--red)}
+.choices .ok{background:#c9f0e6}.choices .ng{background:#ffd1d9}
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.qtabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;color:var(--ink)}
+.qtabs button[aria-pressed=true]{background:var(--yel)}
+.qtabs button:disabled{opacity:.45;cursor:default}
+.op{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+.op .hd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:800;color:var(--sub)}
+.op .tx{white-space:pre-wrap}
+.toggle{display:flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.toggle button{flex:1;min-height:42px;border:0;background:none;font-weight:800;cursor:pointer;color:var(--ink)}
+.toggle button[aria-pressed=true]{background:var(--red);color:#fff}
+.grade{display:grid;gap:6px}.grade .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fffaf0;border:2px solid #f0dcae;border-radius:12px;padding:8px 10px;font-size:14px}
+.grade .g button{min-height:36px;min-width:52px;border:2px solid var(--line);border-radius:10px;font-weight:800;cursor:pointer;background:#fff}
+.grade .g button[aria-pressed=true]{background:#3fb56b;color:#fff}
+.edrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;gap:8px;align-items:center}
+.edrow input{min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;width:100%}
+.kpi{font-family:"Mochiy Pop One";font-size:clamp(40px,12vw,64px);color:var(--red);line-height:1.1}
+.vbars{display:grid;gap:6px;margin-top:10px}.vbars div{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;font-weight:800}
+.vbars i{display:block;height:14px;border-radius:7px;background:var(--red);border:2px solid var(--line)}
+
+.plusb{background:#c9f0e6;color:#1f6b45;font-size:12px;vertical-align:2px}
+/* 月ごとの飾り：主色・差し色・地色・水玉の色を月で切り替え */
+:root[data-m="1"]{--red:#c8102e;--yel:#e9c46a;--bg:#fff8e7;--dot:#f2d98a}
+:root[data-m="2"]{--red:#d6336c;--yel:#ffb3c7;--bg:#fff0f3;--dot:#f7c6d4}
+:root[data-m="3"]{--red:#d94f7c;--yel:#b8e07a;--bg:#fff2f6;--dot:#f9c9da}
+:root[data-m="4"]{--red:#e05a8a;--yel:#ffd166;--bg:#fff5f8;--dot:#ffd3e1}
+:root[data-m="5"]{--red:#2e8b57;--yel:#ffc72c;--bg:#f1fbf4;--dot:#bfe8cc}
+:root[data-m="6"]{--red:#5b4bb7;--yel:#9fd8ff;--bg:#f3f1ff;--dot:#d6d0ff}
+:root[data-m="7"]{--red:#1f6fb2;--yel:#ffd23f;--bg:#eef6ff;--dot:#c5e0fb}
+:root[data-m="8"]{--red:#e8590c;--yel:#ffd23f;--bg:#fff5e9;--dot:#ffd8b0}
+:root[data-m="9"]{--red:#3b3f8f;--yel:#f5c542;--bg:#f4f3ff;--dot:#d7d5f5}
+:root[data-m="10"]{--red:#d9480f;--yel:#ffb703;--bg:#fff4e6;--dot:#ffd8a8}
+:root[data-m="11"]{--red:#b5361c;--yel:#f4a259;--bg:#fbf3ea;--dot:#efcfae}
+:root[data-m="12"]{--red:#c8102e;--yel:#ffc72c;--bg:#f6fbf6;--dot:#cfe8d5}
+.ribbon{background:var(--yel);color:var(--ink);border-bottom:3px solid var(--line);font-weight:800;font-size:14px;text-align:center;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ribbon .mo{font-family:"Mochiy Pop One";margin:0 6px}
+#login .season{text-align:center;font-weight:800;font-size:14px;color:var(--red)}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fx span{position:absolute;top:-40px;font-size:18px;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+#app,#login .box{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.fx{display:none}}
 </style>
 </head>
 <body>
 
+<div class="fx" id="fx" aria-hidden="true"></div>
 <div id="login">
   <form class="box" id="lf">
     <span class="badge">GEM TEAM</span>
+    <div class="season" id="season"></div>
     <h1>GEMチーム施策ボード</h1>
     <p class="muted" style="margin:0">発行されたIDとパスワードでログインしてください</p>
     <div class="form" style="padding:0;background:none;border:0">
@@ -105,21 +191,43 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
     <div><h1>GEMチーム施策ボード</h1><div class="who" id="who"></div></div>
     <button class="btn ghost small" id="out">ログアウト</button>
   </div></header>
+  <div class="ribbon" id="ribbon"></div>
+
+  <!-- HOME -->
   <section id="vHome" class="band"><div class="wrap">
-    <h2 style="margin-bottom:4px">施策いちらん</h2><p class="muted" style="margin:0 0 16px">カードを押すと中身が開きます</p>
+    <div class="panel hero">
+      <div><div class="hi" id="hi"></div><div class="badges" id="myBadges"></div></div>
+      <button class="bal" data-t="my"><small>保持ポイント</small><b id="hBal">0</b><small id="hGain"></small></button>
+    </div>
+    <h2 style="margin:6px 0 4px">施策いちらん</h2><p class="muted" style="margin:0 0 16px">カードを押すと中身が開きます</p>
     <div class="grid" id="grid"></div>
+    <div style="height:26px"></div>
+    <div class="panel hide" id="awP"><h3 style="margin-bottom:12px">表彰</h3><div class="awd" id="awHome"></div></div>
+    <div class="panel hide" id="bossP"><div class="boss"><div class="face">店長</div><div><div class="muted" style="font-weight:800;margin-bottom:4px">店長から一言</div><div class="bubble" id="bossMsg"></div></div></div></div>
+    <div class="panel">
+      <h3>今週の予定</h3>
+      <div class="week" id="week"></div>
+      <div class="todo" id="todo"></div>
+    </div>
     <div class="sublinks" id="sublinks"></div>
   </div></section>
-  <div id="backBar" class="hide" style="padding:14px max(5vw,14px) 0"><div class="wrap"><button class="btn ghost small" id="back">← 施策いちらんへ</button></div></div>
+  <div id="backBar" class="hide" style="padding:14px max(5vw,14px) 0"><div class="wrap"><button class="btn ghost small" id="back">← ホームへ</button></div></div>
 
-  <section id="vTbr" class="band"><div class="wrap">
+  <!-- MY PAGE -->
+  <section id="vMy" class="band hide"><div class="wrap">
     <div class="panel mypt">
+      <div class="mybox"><div class="muted" style="font-weight:800">あなたの保持ポイント</div><div class="big"><span id="myBal">0</span><small>pt</small></div><div class="muted" id="myRank"></div></div>
       <div class="mhead"><button class="btn ghost small" id="mPrev" aria-label="前の月">←</button><strong id="mLbl"></strong><button class="btn ghost small" id="mNext" aria-label="次の月">→</button></div>
-      <div class="mybox"><div class="muted" style="font-weight:800">あなたの保持ポイント</div><div class="big"><span id="myPt">0</span><small>pt</small></div><div class="muted" id="myRank"></div></div>
-      <div id="myWeeks" class="wkpts"></div>
-      <details style="margin-top:12px"><summary class="muted" style="font-weight:800">みんなのポイント</summary><div id="allPts" class="ptlist"></div></details>
+      <p style="text-align:center;font-weight:800;margin:8px 0 0">この月にかせいだポイント：<span id="myGain">0</span>pt</p>
     </div>
-    <div class="panel">
+    <div class="panel"><h3 style="margin-bottom:10px">プレゼントの条件</h3><p id="prizeRule" style="margin:0"></p></div>
+    <div class="panel"><h3 style="margin-bottom:10px">みんなの保持ポイント</h3><div class="ptlist" id="allPts"></div></div>
+    <div class="panel"><h3 style="margin-bottom:4px">あなたのポイント履歴</h3><p class="muted" style="margin:0 0 10px">自分にしか見えません（減点も含みます）。ほかの人に見えるのは合計ptの順位だけです。</p><div class="hist" id="myHist"></div></div>
+    <div class="panel hide" id="penP"><h3 style="margin-bottom:4px">全員の減点の記録</h3><p class="muted" style="margin:0 0 10px">管理者とDMだけに見えています。</p><div class="hist" id="penList"></div></div>
+  </div></section>
+
+  <!-- TIME BATTLE ROYALE -->
+  <section id="vTbr" class="band hide"><div class="wrap"><div class="panel">
     <h2>タイム・バトルロワイヤル</h2>
     <p class="muted">30分ごとに「売上 ÷ 人数＝生産性」を出し、OEPE・R2P・TTSと合わせて週ごとに時間帯ランキングをつけます。</p>
     <div class="wk"><button class="btn ghost" id="prev" aria-label="前の週">←</button><strong id="wkl"></strong><button class="btn ghost" id="next" aria-label="次の週">→</button></div>
@@ -128,9 +236,9 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
     <div class="legend"><span><b class="c1"></b>生産性</span><span><b class="c2"></b>OEPE</span><span><b class="c3"></b>R2P</span><span><b class="c4"></b>TTS</span><span>各25点・100点満点</span></div>
     <p class="muted" style="margin:0 0 10px">週の1位〜5位の時間帯に入っていたクルー全員に <b>5・4・3・2・1pt</b></p>
     <div id="rank" class="rank"></div>
-    <details style="margin-top:14px"><summary class="muted">点数のつけ方</summary><p class="muted">週の中で時間帯（30分枠）ごとに、生産性＝売上合計÷人数合計、OEPE・R2P・TTSは平均秒数を出します。生産性は高いほど、提供時間は短いほど上位。4項目それぞれ順位に応じて最大25点、合計100点です。週の1位の時間帯に入ったクルーは5pt、2位は4pt…5位は1ptがもらえます（同じ週に複数の上位枠に入ればその分足されます）。週は木曜日がある月のポイントに入ります。</p></details>
-
-    </div><div id="tbrForm" class="panel">
+    <details style="margin-top:14px"><summary class="muted">点数のつけ方</summary><p class="muted">週の中で時間帯（30分枠）ごとに、生産性＝売上合計÷人数合計、OEPE・R2P・TTSは平均秒数を出します。生産性は高いほど、提供時間は短いほど上位。4項目それぞれ順位に応じて最大25点、合計100点です。週の1位の時間帯に入ったクルーは5pt、2位は4pt…5位は1pt。週は木曜日がある月のポイントに入ります。</p></details>
+    </div>
+    <div id="tbrForm" class="panel">
       <h3 style="margin:0 0 12px">結果を入力</h3>
       <form class="form" id="f">
         <label>日付<input type="date" id="fDate" required></label>
@@ -148,30 +256,165 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
     <div class="scroll"><table><thead><tr><th>日付</th><th>時間帯</th><th class="n">売上</th><th class="n">人数</th><th class="n">生産性</th><th class="n">OEPE</th><th class="n">R2P</th><th class="n">TTS</th><th>クルー</th><th>入力者</th><th></th></tr></thead><tbody id="log"></tbody></table></div></div>
   </div></section>
 
+  <!-- QUIZ -->
+  <section id="vQuiz" class="band hide"><div class="wrap"><div class="panel">
+    <h2>PDM知識クイズ</h2>
+    <p class="muted">毎週月曜に5問ずつ出ます（4択4問＋記入1問）。1問正解で1pt。締め切りは日曜の夜まで。締め切り後に答えが見られます。</p>
+    <div class="qtabs" id="qWeeks"></div>
+    <div id="qBody" class="list"></div>
+  </div></div></section>
+
+  <!-- OPINION -->
+  <section id="vOp" class="band hide"><div class="wrap">
+    <div class="panel">
+      <h2>ご意見番</h2>
+      <p class="muted">お店への意見や施策のアイデアを送れます。匿名で送ると、だれが書いたかは管理者にも分かりません。</p>
+      <form class="form" id="opf">
+        <div class="full"><div style="font-size:14px;font-weight:800;margin-bottom:6px">名前</div><div class="toggle" id="opAnon"><button type="button" data-v="1" aria-pressed="true">匿名で送る</button><button type="button" data-v="0" aria-pressed="false">名前を出す</button></div></div>
+        <div class="full"><div style="font-size:14px;font-weight:800;margin-bottom:6px">種類</div><div class="toggle" id="opKind"><button type="button" data-v="意見" aria-pressed="true">意見</button><button type="button" data-v="施策への案" aria-pressed="false">施策への案</button></div></div>
+        <label class="full">だれに送る？<select id="opTo"></select></label>
+        <label class="full">内容<textarea id="opText" rows="5" maxlength="1000" required></textarea></label>
+        <div class="full"><button class="btn">送信</button> <span class="msg" id="opMsg"></span></div>
+      </form>
+    </div>
+    <div class="panel hide" id="opInbox"><h3 style="margin-bottom:10px">届いた意見</h3><div class="list" id="opList"></div></div>
+  </div></section>
+
+  <!-- AWARDS -->
+  <section id="vAward" class="band hide"><div class="wrap">
+    <div class="panel"><h2 style="margin-bottom:12px">月末の入賞発表</h2><div id="resList" class="list"></div></div>
+    <div class="panel"><h3 style="margin-bottom:12px">今週のMVP・月間賞</h3><div id="awList" class="awd"></div></div>
+  </div></section>
+
+  <!-- OTHER INITIATIVE -->
   <section id="vOther" class="band hide"><div class="wrap"><div class="panel">
     <h2 id="oName"></h2>
     <p id="oDesc" style="white-space:pre-wrap"></p>
+    <div id="oKpi"></div>
     <form class="form" id="nf" style="margin:16px 0">
       <label>日付<input type="date" id="nDate" required></label>
-      <label class="full">結果・メモ<textarea id="nText" rows="3" required></textarea></label>
+      <label>数値（あれば）<input type="number" id="nVal" step="any" inputmode="decimal"></label>
+      <label class="full">結果・メモ<textarea id="nText" rows="3"></textarea></label>
       <div class="full"><button class="btn">結果を追加</button> <span class="msg" id="nMsg"></span></div>
     </form>
     <div id="notes" class="rank"></div>
-    <p style="margin-top:20px"><button class="del hide" id="delInit">このこの施策を削除</button></p>
+    <p style="margin-top:20px"><button class="del hide" id="delInit">この施策を削除</button></p>
   </div></div></section>
 
-  <section id="vAdmin" class="band hide"><div class="wrap"><div class="panel">
-    <h2 style="margin-bottom:12px">メンバー管理</h2>
-    <form class="form" id="uf">
-      <label>ID（英数字）<input id="uId" autocapitalize="off" pattern="[a-zA-Z0-9._\-]{2,20}" required></label>
-      <label>表示名<input id="uName" maxlength="20" required></label>
-      <label>初期パスワード（6文字以上）<input id="uPw" minlength="6" required></label>
-      <label>権限<select id="uRole"><option value="viewer">見るだけ</option><option value="editor">入力できる</option><option value="admin">管理者</option></select></label>
-      <div class="full"><button class="btn">アカウント発行</button> <span class="msg" id="uMsg"></span></div>
-    </form>
-    <div class="scroll" style="margin-top:16px"><table><thead><tr><th>表示名</th><th>ID</th><th>権限</th><th>状態</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+  <!-- ADMIN -->
+  <section id="vAdmin" class="band hide"><div class="wrap">
+    <div class="seg" id="aSeg">
+      <button data-a="mem" aria-pressed="true">メンバー</button><button data-a="pt" aria-pressed="false">ポイント・表彰</button><button data-a="quiz" aria-pressed="false">クイズ</button><button data-a="close" aria-pressed="false">月末締め</button><button data-a="set" aria-pressed="false">予定・設定</button>
+    </div>
 
-    </div></div></section>
+    <div data-p="mem">
+      <div class="panel">
+        <h2 style="margin-bottom:12px">アカウント発行</h2>
+        <form class="form" id="uf">
+          <label>ID（英数字）<input id="uId" autocapitalize="off" pattern="[a-zA-Z0-9._\-]{2,20}" required></label>
+          <label>表示名<input id="uName" maxlength="20" required></label>
+          <label>初期パスワード（6文字以上）<input id="uPw" minlength="6" required></label>
+          <label>役職<select id="uPos"></select></label>
+          <label>チーム<select id="uTeam"></select></label>
+          <label>サイトの権限<select id="uRole"><option value="viewer">見るだけ</option><option value="editor">入力できる</option><option value="admin">管理者</option></select></label>
+          <div class="full"><button class="btn">アカウント発行</button> <span class="msg" id="uMsg"></span></div>
+        </form>
+      </div>
+      <div class="panel"><h3 style="margin-bottom:6px">メンバー一覧</h3><p class="muted" style="margin:0 0 12px">「意見の宛先」にチェックした人は、ご意見番で個別に宛先として選べます。「全体あてを読める」にチェックした人は、全体あての意見を読めます。</p><div class="list" id="users"></div></div>
+    </div>
+
+    <div data-p="pt" class="hide">
+      <div class="panel">
+        <h2 style="margin-bottom:12px">減点</h2>
+        <form class="form" id="penF" onsubmit="return false">
+          <label>メンバー<select id="penWho"></select></label>
+          <label>日付<input type="date" id="penDate"></label>
+          <div class="full"><div class="pens" id="penBtns"></div></div>
+          <div class="full"><span class="msg" id="penMsg"></span></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:12px">表彰（MVP・月間賞）</h2>
+        <form class="form" id="awF">
+          <label>賞<select id="awType"></select></label>
+          <label>メンバー<select id="awWho"></select></label>
+          <label>ボーナスpt<input type="number" id="awPts" step="0.5" value="3" inputmode="decimal"></label>
+          <label>日付<input type="date" id="awDate"></label>
+          <label class="full">ひとこと（任意）<input id="awCmt" maxlength="60"></label>
+          <div class="full"><button class="btn">表彰する</button> <span class="msg" id="awMsg"></span></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:12px">ポイントを手で調整</h2>
+        <form class="form" id="adjF">
+          <label>メンバー<select id="adjWho"></select></label>
+          <label>理由<input id="adjLbl" maxlength="30" required></label>
+          <label>pt（減らすときは−）<input type="number" id="adjPts" step="0.5" required inputmode="decimal"></label>
+          <div class="full"><button class="btn">反映</button> <span class="msg" id="adjMsg"></span></div>
+        </form>
+      </div>
+      <div class="panel"><h3 style="margin-bottom:10px">最近のポイント操作</h3><div class="hist" id="ledgerList"></div></div>
+    </div>
+
+    <div data-p="quiz" class="hide">
+      <div class="panel">
+        <h2 style="margin-bottom:8px">クイズを作る</h2>
+        <p class="muted" style="margin:0 0 12px">月20問＝週5問×4週。各週は4択4問＋記入1問が最初に入っています（種類は変えられます）。</p>
+        <div class="form" style="margin-bottom:12px">
+          <label>月<input type="month" id="qzMonth"></label>
+          <label>週<select id="qzWeek"><option value="1">第1週</option><option value="2">第2週</option><option value="3">第3週</option><option value="4">第4週</option></select></label>
+          <label>出題日（月曜）<input type="date" id="qzStart"></label>
+        </div>
+        <div id="qzEdit" class="list"></div>
+        <p><button class="btn" id="qzSave">この週を保存</button> <span class="msg" id="qzMsg"></span></p>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:8px">採点してポイント反映</h2>
+        <p class="muted" style="margin:0 0 12px">4択は自動で採点します。記入式は ○ を押して正解にしてください。最後に「ポイント反映」を押すと、全員にptがつきます（やり直しても二重にはなりません）。</p>
+        <div id="grBody" class="list"></div>
+      </div>
+    </div>
+
+    <div data-p="close" class="hide">
+      <div class="panel">
+        <h2 style="margin-bottom:12px">プレゼントのルール</h2>
+        <form class="form" id="przF">
+          <label>方式<select id="przMode"><option value="top3">上位3人</option><option value="threshold">○pt到達</option><option value="both">両方</option></select></label>
+          <label>到達ライン（pt）<input type="number" id="przTh" step="0.5" inputmode="decimal"></label>
+          <label class="full">プレゼント内容（みんなに表示）<input id="przMemo" maxlength="60"></label>
+          <div class="full"><button class="btn">保存</button> <span class="msg" id="przMsg"></span></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:8px">月末締め</h2>
+        <p class="muted" style="margin:0 0 12px">月の最終週が終わったら押してください。入賞者を発表して、入賞者だけ保持ポイントを0にリセットします（他の人は持ち越し）。</p>
+        <div class="form" style="margin-bottom:12px"><label>締める月<input type="month" id="clMonth"></label></div>
+        <div id="clBody"></div>
+      </div>
+    </div>
+
+    <div data-p="set" class="hide">
+      <div class="panel">
+        <h2 style="margin-bottom:12px">店長から一言</h2>
+        <form class="form" id="bossF"><label class="full">メッセージ（空にすると非表示）<textarea id="bossIn" rows="3" maxlength="300"></textarea></label><div class="full"><button class="btn">保存</button> <span class="msg" id="bossMsgM"></span></div></form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:12px">今週の予定</h2>
+        <form class="form" id="schF"><div class="full list" id="schIn"></div><div class="full"><button class="btn">保存</button> <span class="msg" id="schMsg"></span></div></form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:12px">減点の項目</h2>
+        <div class="list" id="penEd"></div>
+        <p><button class="btn ghost small" id="penAdd">＋ 項目を追加</button> <button class="btn small" id="penSave">保存</button> <span class="msg" id="penEdMsg"></span></p>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:12px">月間賞の種類</h2>
+        <div class="list" id="awEd"></div>
+        <p><button class="btn ghost small" id="awAdd">＋ 賞を追加</button> <button class="btn small" id="awSave">保存</button> <span class="msg" id="awEdMsg"></span></p>
+      </div>
+    </div>
+  </div></section>
+
   <section id="vAdd" class="band hide"><div class="wrap"><div class="panel"><h2 style="margin:0 0 12px">施策を追加</h2>
     <form class="form" id="af">
       <label class="full">施策名<input id="aName" maxlength="40" required></label>
@@ -192,37 +435,64 @@ button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub)
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,getDoc,getDocs,onSnapshot,query,where,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyBSjSe_fYBYT2CF7LRoxvKc9522mGsF6kg",authDomain:"gem-mc-f2cb9.firebaseapp.com",projectId:"gem-mc-f2cb9",storageBucket:"gem-mc-f2cb9.firebasestorage.app",messagingSenderId:"282331065783",appId:"1:282331065783:web:c1b73eecdad9ca2cc88c32"};
 const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
 const sec=getAuth(initializeApp(cfg,"sec"));
-const DOMAIN="@gem.local",ROLE={viewer:"見るだけ",editor:"入力できる",admin:"管理者"};
+const DOMAIN="@gem.local";
+const ROLE={viewer:"見るだけ",editor:"入力できる",admin:"管理者"};
+const POS={crew:"クルー",trainer:"トレーナー",manager:"マネージャー",dm:"DM",tencho:"店長"};
+const TEAM={"":"なし",pdm:"PDM",fqm:"FQM",gem:"GEM"};
+const DOW=["月","火","水","木","金","土","日"];
+const DEF={prizeMode:"top3",threshold:30,prizeMemo:"",boss:"",
+  schedule:["PDM知識クイズ（5問）","未定","未定","バトルロワイヤル結果更新／シフト提出リマインド","KODO値更新","タイムとトップセールス更新","タイムとトップセールス更新／店長から一言"],
+  penalties:[{label:"シフト出し忘れ",pts:1},{label:"遅刻",pts:1},{label:"OK書き忘れ",pts:0.5}],
+  monthAwards:["新人賞","洗い物がんばったDE賞","主婦賞","IN率賞"]};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const ym=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d||1)};
+const md=s=>{const d=parse(s);return (d.getMonth()+1)+"/"+d.getDate()};
+const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const fp=n=>{n=Math.round(n*10)/10;return (n%1?n.toFixed(1):String(n))};
+const sp=n=>(n>0?"+":n<0?"−":"")+fp(Math.abs(n));
 const SLOTS=[];for(let h=0;h<24;h++)for(const m of[0,30])SLOTS.push(pad(h)+":"+pad(m));
 const slotLabel=s=>{const[h,m]=s.split(":").map(Number);return s+"–"+(m?pad((h+1)%24)+":00":pad(h)+":30")};
 const flash=(el,t)=>{$(el).textContent=t;setTimeout(()=>{if($(el).textContent===t)$(el).textContent=""},5000)};
-$("fSlot").innerHTML=SLOTS.map(s=>`<option value="${s}">${slotLabel(s)}</option>`).join("");
-{const n=new Date();$("fSlot").value=pad(n.getHours())+":"+(n.getMinutes()<30?"00":"30");$("fDate").value=ymd(n);$("nDate").value=ymd(n)}
+const confirm2=(b,label,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";const t=b.textContent;b.textContent=label;setTimeout(()=>{b.dataset.ok="";b.textContent=t},3000);return}fn()};
+const opts=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===sel?" selected":""}>${esc(v)}</option>`).join("");
+const today=()=>ymd(new Date());
 
-let me=null,tbr=[],inits=[],notes=[],users=[],tab="home",unsubs=[];
-let wk=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
-const isAdmin=()=>me&&me.role==="admin",canWrite=()=>me&&(me.role==="admin"||me.role==="editor");
+let me=null,tbr=[],inits=[],notes=[],users=[],ledger=[],totals={},myPts={sum:0,items:[]},awards=[],awardsLoaded=false,results=[],opinions={},S={...DEF},tab="home",unsubs=[],madeDefaults=false;
+let wk=monday(new Date()),mon=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+const isAdmin=()=>me&&me.role==="admin",isDM=()=>me&&me.pos==="dm",canLedger=()=>isAdmin()||isDM(),canWrite=()=>me&&(me.role==="admin"||me.role==="editor");
+const crew=()=>users.filter(u=>u.id!=="admin"&&u.active!==false).sort((a,b)=>(a.name||"").localeCompare(b.name||"","ja"));
+const uname=u=>(users.find(x=>x.uid===u)||{}).name||"（退職など）";
+const badges=u=>{if(!u)return"";return `${u.pos?`<span class="bdg">${esc(POS[u.pos]||"")}</span>`:""}${u.team?`<span class="bdg t-${esc(u.team)}">${esc(TEAM[u.team])}</span>`:""}`};
+const memberOpts=()=>crew().map(u=>`<option value="${esc(u.uid)}">${esc(u.name)}</option>`).join("");
 
-/* ---- login ---- */
+/* ================= monthly theme ================= */
+const THEME={1:["🎍","あけましておめでとう","❄"],2:["💝","バレンタイン＆節分","♥"],3:["🎎","ひなまつり","🌸"],4:["🌸","春！新しいスタート","🌸"],5:["🎏","こどもの日","🍃"],6:["☔","梅雨もがんばろう","💧"],
+  7:["🎋","七夕・夏のはじまり","⭐"],8:["🎆","夏まつり","✨"],9:["🎑","お月見","⭐"],10:["🎃","ハロウィン","🍂"],11:["🍁","紅葉シーズン","🍁"],12:["🎄","メリークリスマス","❄"]};
+function setTheme(m){m=+m||new Date().getMonth()+1;const t=THEME[m];document.documentElement.dataset.m=m;
+  $("ribbon").innerHTML=`${t[0]}<span class="mo">${m}月</span>${esc(t[1])} ${t[0]}`;$("season").textContent=`${t[0]} ${m}月：${t[1]} ${t[0]}`;
+  $("fx").innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*7.3+3)%100}%;animation-duration:${9+(i*37%9)}s;animation-delay:-${i*1.7%12}s;--dx:${(i%2?1:-1)*(20+i*5%40)}px;--rot:${i%2?240:-200}deg;font-size:${14+(i*5)%12}px">${t[2]}</span>`).join("")}
+window.__setTheme=setTheme;setTheme();
+
+/* ================= login ================= */
 setPersistence(auth,browserLocalPersistence).catch(()=>{});
 $("lf").addEventListener("submit",async e=>{e.preventDefault();$("lMsg").textContent="";
-  const id=$("lId").value.trim().toLowerCase();
-  try{await signInWithEmailAndPassword(auth,id+DOMAIN,$("lPw").value)}catch(err){$("lMsg").textContent="IDかパスワードが違います"}});
+  try{await signInWithEmailAndPassword(auth,$("lId").value.trim().toLowerCase()+DOMAIN,$("lPw").value)}catch(err){$("lMsg").textContent="IDかパスワードが違います"}});
 $("out").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];
+  unsubs.forEach(f=>f());unsubs=[];opinions={};
   if(!u){me=null;$("login").classList.remove("hide");$("app").classList.add("hide");return}
   const id=u.email.replace(DOMAIN,"");
   let prof=null;try{const s=await getDoc(doc(fs,"users",u.uid));prof=s.exists()?s.data():null}catch(e){}
@@ -233,56 +503,28 @@ onAuthStateChanged(auth,async u=>{
   $("who").textContent=`${me.name}（${ROLE[me.role]||""}）`;
   $("login").classList.add("hide");$("app").classList.remove("hide");
   $("tbrForm").classList.toggle("hide",!canWrite());
-  const err=()=>flash("msg","データを読み込めませんでした");
-  unsubs.push(onSnapshot(collection(fs,"tbr"),s=>{tbr=s.docs.map(d=>({...d.data(),id:d.id}));renderTbr();if(tab==="home")renderTabs()},err));
-  unsubs.push(onSnapshot(collection(fs,"inits"),s=>{inits=s.docs.map(d=>({...d.data(),id:d.id}));renderTabs()},err));
-  unsubs.push(onSnapshot(collection(fs,"notes"),s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));renderTabs()},err));
-  unsubs.push(onSnapshot(collection(fs,"users"),s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));if(isAdmin())renderUsers();renderTbr()},()=>{}));
-  renderTabs();renderTbr();
+  const L=(q,fn)=>unsubs.push(onSnapshot(q,fn,()=>{}));
+  L(collection(fs,"tbr"),s=>{tbr=s.docs.map(d=>({...d.data(),id:d.id}));renderAll()});
+  L(collection(fs,"inits"),s=>{inits=s.docs.map(d=>({...d.data(),id:d.id}));ensureDefaults();renderAll()});
+  L(collection(fs,"notes"),s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));renderAll()});
+  L(collection(fs,"users"),s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));const mine=users.find(x=>x.uid===me.uid);if(mine&&me.id!=="admin")me={...me,...mine};renderAll()});
+  if(canLedger())L(collection(fs,"ledger"),s=>{ledger=s.docs.map(d=>({...d.data(),id:d.id}));if(isAdmin())syncPublic();renderAll()});
+  L(doc(fs,"totals","main"),s=>{totals=s.exists()?(s.data().t||{}):{};renderAll()});
+  L(doc(fs,"pts",me.uid),s=>{myPts=s.exists()?s.data():{sum:0,items:[]};renderAll()});
+  L(collection(fs,"awards"),s=>{awards=s.docs.map(d=>({...d.data(),id:d.id}));awardsLoaded=true;if(isAdmin())syncPublic();renderAll()});
+  L(collection(fs,"results"),s=>{results=s.docs.map(d=>({...d.data(),id:d.id}));renderAll()});
+  L(doc(fs,"settings","main"),s=>{S={...DEF,...(s.exists()?s.data():{})};renderAll();if(isAdmin())fillSettings()});
+  const opSet=k=>s=>{s.docs.forEach(d=>opinions[d.id]={...d.data(),id:d.id});s.docChanges&&s.docChanges().forEach(c=>{if(c.type==="removed")delete opinions[c.doc.id]});renderOp()};
+  if(isAdmin())L(collection(fs,"opinions"),s=>{opinions={};s.docs.forEach(d=>opinions[d.id]={...d.data(),id:d.id});renderOp()});
+  else{L(query(collection(fs,"opinions"),where("to","==",me.uid)),opSet());if(me.opAll)L(query(collection(fs,"opinions"),where("to","==","all")),opSet())}
+  tab="home";renderAll();loadQuiz();
 });
+function ensureDefaults(){if(!isAdmin()||madeDefaults)return;madeDefaults=true;
+  if(!inits.some(i=>i.id==="kodo"))setDoc(doc(fs,"inits","kodo"),{name:"KODO値",desc:"毎週金曜に更新。数値を入れるとグラフになります",at:1}).catch(()=>{});
+  if(!inits.some(i=>i.id==="topsales"))setDoc(doc(fs,"inits","topsales"),{name:"タイムとトップセールス",desc:"毎週土日に更新",at:2}).catch(()=>{});}
 
-/* ---- home / navigation ---- */
-const crown=()=>{const L=score(weekRows());return L.length?`👑 ${L[0].slot}`:"今週の記録なし"};
-function renderTabs(){
-  if(!["home","tbr","admin","me","add"].includes(tab)&&!inits.some(i=>i.id===tab))tab="home";
-  const list=inits.slice().sort((a,b)=>(a.at||0)-(b.at||0));
-  $("grid").innerHTML=[`<button class="card k0" data-t="tbr"><span class="ic">▶</span><span class="ttl">タイム・バトルロワイヤル</span><span class="ds">30分ごとの生産性とOEPE・R2P・TTSで週間ランキング</span><span class="chip">${esc(crown())}</span></button>`,
-    ...list.map((i,n)=>{const c=notes.filter(x=>x.init===i.id).length;return `<button class="card k${(n%5)+1}" data-t="${esc(i.id)}"><span class="ic">▶</span><span class="ttl">${esc(i.name)}</span><span class="ds">${esc(i.desc||"")}</span><span class="chip">結果 ${c}件</span></button>`}),
-    isAdmin()?`<button class="card add" data-t="add"><span class="ttl">＋ 施策を追加</span></button>`:""].join("");
-  $("sublinks").innerHTML=(isAdmin()?`<button class="btn ghost small" data-t="admin">メンバー管理</button>`:"")+`<button class="btn ghost small" data-t="me">パスワード変更</button>`;
-  const show=(id,on)=>$(id).classList.toggle("hide",!on);
-  show("vHome",tab==="home");show("backBar",tab!=="home");show("vTbr",tab==="tbr");show("vAdmin",tab==="admin");show("vAdd",tab==="add");show("vMe",tab==="me");
-  const other=inits.some(i=>i.id===tab);show("vOther",other);if(other)renderOther();
-}
-const go=t=>{tab=t;renderTabs();window.scrollTo(0,0)};
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
-$("sublinks").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
-$("back").onclick=()=>go("home");
-
-/* ---- time battle royale ---- */
-function rowsOf(start){const a=ymd(start),e=new Date(start);e.setDate(e.getDate()+6);const b=ymd(e);return tbr.filter(r=>r.date>=a&&r.date<=b)}
-function weekRows(){return rowsOf(wk)}
-const PTS=[5,4,3,2,1];
-function weekPoints(start){const L=score(rowsOf(start)),m={};L.slice(0,5).forEach((x,i)=>x.members.forEach(u=>m[u]=(m[u]||0)+PTS[i]));return m}
-const uname=u=>(users.find(x=>x.uid===u)||{}).name||"（退職など）";
-let mon=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})();
-function monthWeeks(m){const out=[],d=new Date(m);d.setDate(d.getDate()-((d.getDay()+6)%7));
-  for(;;){const th=new Date(d);th.setDate(th.getDate()+3);if(th.getFullYear()*12+th.getMonth()>m.getFullYear()*12+m.getMonth())break;
-    if(th.getMonth()===m.getMonth())out.push(new Date(d));d.setDate(d.getDate()+7)}return out}
-function renderPoints(){
-  $("mLbl").textContent=`${mon.getFullYear()}年${mon.getMonth()+1}月`;
-  const ws=monthWeeks(mon),tot={},mine=[];
-  ws.forEach(w=>{const p=weekPoints(w);for(const u in p)tot[u]=(tot[u]||0)+p[u];mine.push([w,p[me.uid]||0])});
-  $("myPt").textContent=tot[me.uid]||0;
-  const L=Object.entries(tot).sort((a,b)=>b[1]-a[1]);const r=L.findIndex(x=>x[0]===me.uid);
-  $("myRank").textContent=r>=0?`今月 ${L.length}人中 ${r+1}位`:"まだポイントがありません。上位の時間帯に入ってゲット！";
-  const now=new Date();
-  $("myWeeks").innerHTML=mine.map(([w,p])=>{const e=new Date(w);e.setDate(e.getDate()+6);const cur=now>=w&&now<=new Date(e.getTime()+864e5);
-    return `<span>${w.getMonth()+1}/${w.getDate()}週 ${p}pt${cur?"（集計中）":""}</span>`}).join("");
-  $("allPts").innerHTML=L.length?L.map(([u,p],i)=>`<div class="${u===me.uid?"me":""}"><span>${i+1}. ${esc(uname(u))}</span><span>${p}pt</span></div>`).join(""):'<p class="muted">まだ誰もポイントがありません</p>';
-}
-$("mPrev").onclick=()=>{mon.setMonth(mon.getMonth()-1);renderPoints()};
-$("mNext").onclick=()=>{mon.setMonth(mon.getMonth()+1);renderPoints()};
+/* ================= points ================= */
+function rowsOf(start){const a=ymd(start),b=ymd(addD(start,6));return tbr.filter(r=>r.date>=a&&r.date<=b)}
 function score(rows){
   const g={};for(const r of rows){const x=g[r.slot]||(g[r.slot]={slot:r.slot,sales:0,crew:0,o:[],r:[],t:[],n:0,mem:new Set()});(r.members||[]).forEach(u=>x.mem.add(u));x.sales+=+r.sales||0;x.crew+=+r.crew||0;x.n++;
     if(r.oepe>0)x.o.push(+r.oepe);if(r.r2p>0)x.r.push(+r.r2p);if(r.tts>0)x.t.push(+r.tts)}
@@ -294,90 +536,359 @@ function score(rows){
   L.forEach(x=>x.total=x.pts.reduce((a,b)=>a+b,0));
   return L.sort((a,b)=>b.total-a.total||a.slot.localeCompare(b.slot));
 }
+const PTS=[5,4,3,2,1];
+function weekPoints(start){const m={};score(rowsOf(start)).slice(0,5).forEach((x,i)=>x.members.forEach(u=>m[u]=(m[u]||0)+PTS[i]));return m}
+const weekMonth=w=>ym(addD(w,3));
+function allWeeks(){const s=new Set(tbr.map(r=>ymd(monday(parse(r.date)))));return [...s].sort().map(parse)}
+/* events: every point change as {uid,date,pts,label,kind} */
+function tbrEvents(){const ev=[];
+  allWeeks().forEach(w=>{const p=weekPoints(w);for(const u in p)ev.push({uid:u,date:ymd(addD(w,6)),month:weekMonth(w),pts:p[u],label:`バトルロワイヤル ${md(ymd(w))}週`,kind:"tbr",live:new Date()<=addD(w,7)})});
+  return ev}
+/* 明細は本人と管理者・DMだけ。みんなに見えるのは合計（totals）のランキングだけ */
+const hidden=l=>l.kind==="penalty"||(l.kind==="adjust"&&(+l.pts||0)<0);
+const pubItem=l=>({id:l.id,label:l.label||"",pts:+l.pts||0,date:l.date||"",kind:l.kind||""});
+function ledgerSums(){const t={};ledger.forEach(l=>t[l.uid]=Math.round(((t[l.uid]||0)+(+l.pts||0))*10)/10);return t}
+function balances(){const b={...(canLedger()?ledgerSums():totals)};tbrEvents().forEach(e=>b[e.uid]=(b[e.uid]||0)+e.pts);return b}
+function myEvents(){const own=canLedger()?ledger.filter(l=>l.uid===me.uid).map(pubItem):(myPts.items||[]);
+  return [...tbrEvents().filter(e=>e.uid===me.uid),...own.map(l=>({...l,uid:me.uid,month:(l.date||"").slice(0,7)}))]}
+function myGain(month){return myEvents().filter(e=>e.month===month&&e.kind!=="reset").reduce((s,e)=>s+e.pts,0)}
+let syncT=null,lastSync="";
+function syncPublic(){clearTimeout(syncT);syncT=setTimeout(async()=>{
+  const t=ledgerSums(),per={};crew().forEach(u=>per[u.uid]={sum:t[u.uid]||0,items:[]});
+  ledger.forEach(l=>{if(!per[l.uid])per[l.uid]={sum:t[l.uid]||0,items:[]};per[l.uid].items.push(pubItem(l))});
+  Object.values(per).forEach(p=>p.items.sort((a,b)=>b.date.localeCompare(a.date)));
+  const key=JSON.stringify([t,per]);
+  try{if(key!==lastSync){lastSync=key;await setDoc(doc(fs,"totals","main"),{t,at:Date.now()});await Promise.all(Object.entries(per).map(([u,p])=>setDoc(doc(fs,"pts",u),p)))}
+    if(awardsLoaded){const L=ledger.filter(l=>l.kind==="award"),ids=new Set(L.map(l=>l.id));
+      await Promise.all([...L.filter(l=>{const a=awards.find(x=>x.id===l.id);return !a||a.pts!==+l.pts||a.label!==l.label}).map(l=>setDoc(doc(fs,"awards",l.id),{uid:l.uid,label:l.label,atype:l.atype||"",pts:+l.pts||0,cmt:l.cmt||"",date:l.date||""})),
+        ...awards.filter(a=>!ids.has(a.id)).map(a=>deleteDoc(doc(fs,"awards",a.id)))])}}catch(e){}},400)}
+function ranking(){const b=balances();return crew().map(u=>({uid:u.uid,pts:b[u.uid]||0})).sort((a,c)=>c.pts-a.pts)}
+
+/* ================= navigation / home ================= */
+const VIEWS={home:"vHome",my:"vMy",tbr:"vTbr",quiz:"vQuiz",op:"vOp",award:"vAward",admin:"vAdmin",add:"vAdd",me:"vMe"};
+function renderTabs(){
+  if(!VIEWS[tab]&&!inits.some(i=>i.id===tab))tab="home";
+  Object.entries(VIEWS).forEach(([k,v])=>$(v).classList.toggle("hide",k!==tab));
+  $("backBar").classList.toggle("hide",tab==="home");
+  const other=inits.some(i=>i.id===tab);$("vOther").classList.toggle("hide",!other);if(other)renderOther();
+}
+const go=t=>{tab=t;renderAll();window.scrollTo(0,0);if(t==="quiz")loadQuiz()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b&&$("app").contains(b))go(b.dataset.t)});
+$("back").onclick=()=>go("home");
+
+function renderHome(){
+  $("hi").textContent=`${me.name}さん、おつかれさまです！`;
+  $("myBadges").innerHTML=badges(users.find(u=>u.uid===me.uid)||me);
+  const b=balances();
+  $("hBal").textContent=fp(b[me.uid]||0);$("hGain").textContent=`今月 ${sp(myGain(ym(new Date())))}pt`;
+  const t=(new Date().getDay()+6)%7,mon0=monday(new Date());
+  $("week").innerHTML=DOW.map((d,i)=>`<div class="day${i===t?" today":""}"><b>${d}</b><i>${esc(md(ymd(addD(mon0,i))))}</i><span>${esc(S.schedule[i]||"")}</span></div>`).join("");
+  $("todo").innerHTML=`<span class="tag">今日</span><span>${esc(S.schedule[t]||"予定なし")}</span>`;
+  $("bossP").classList.toggle("hide",!S.boss);$("bossMsg").textContent=S.boss||"";
+  const aw=homeAwards();$("awP").classList.toggle("hide",!aw);$("awHome").innerHTML=aw;
+  const list=inits.slice().sort((a,c)=>(a.at||0)-(c.at||0));
+  const rk=score(rowsOf(monday(new Date())));
+  const qOpen=quizSets.find(q=>q.open&&!q.closed);
+  const opN=Object.keys(opinions).length;
+  $("grid").innerHTML=[
+    `<button class="card k0" data-t="tbr"><span class="ic">▶</span><span class="ttl">タイム・バトルロワイヤル</span><span class="ds">30分ごとの生産性と提供時間で週間ランキング</span><span class="chip">${rk.length?"👑 "+esc(rk[0].slot):"今週の記録なし"}</span></button>`,
+    `<button class="card k2" data-t="quiz"><span class="ic">▶</span><span class="ttl">PDM知識クイズ</span><span class="ds">毎週月曜に5問。1問正解で1pt</span><span class="chip">${qOpen?(qOpen.answered?"回答済み":"🔥 回答受付中"):"次のクイズを待とう"}</span></button>`,
+    `<button class="card k3" data-t="op"><span class="ic">▶</span><span class="ttl">ご意見番</span><span class="ds">意見や施策のアイデアを匿名でも送れる</span><span class="chip">${opN?`届いた意見 ${opN}件`:"意見を送る"}</span></button>`,
+    `<button class="card k1" data-t="award"><span class="ic">▶</span><span class="ttl">表彰・入賞発表</span><span class="ds">今週のMVP・月間賞・月末の入賞者</span><span class="chip">${results.length?"最新の発表を見る":"月末に発表"}</span></button>`,
+    ...list.map((i,n)=>{const ns=notes.filter(x=>x.init===i.id);const lv=ns.filter(x=>x.val!=null).sort((a,c)=>c.date.localeCompare(a.date))[0];
+      return `<button class="card k${((n+4)%5)+1}" data-t="${esc(i.id)}"><span class="ic">▶</span><span class="ttl">${esc(i.name)}</span><span class="ds">${esc(i.desc||"")}</span><span class="chip">${lv?`最新 ${esc(fp(lv.val))}`:`記録 ${ns.length}件`}</span></button>`}),
+    isAdmin()?`<button class="card add" data-t="add"><span class="ttl">＋ 施策を追加</span></button>`:""].join("");
+  $("sublinks").innerHTML=(isAdmin()?`<button class="btn ghost small" data-t="admin">管理画面</button>`:"")+`<button class="btn ghost small" data-t="my">マイポイント</button><button class="btn ghost small" data-t="me">パスワード変更</button>`;
+}
+function awardItems(){return awards.slice().sort((a,c)=>(c.date||"").localeCompare(a.date||""))}
+function medal(l){const mvp=l.atype==="mvp";return `<div class="medal"><div class="m${mvp?"":" r"}">${mvp?"MVP":"賞"}</div><div><div class="lb">${esc(l.label)}・${esc(md(l.date))}</div><div class="nm">${esc(uname(l.uid))}${+l.pts?` <span class="bdg plusb">+${esc(fp(+l.pts))}pt</span>`:""}</div>${l.cmt?`<div class="muted">${esc(l.cmt)}</div>`:""}</div></div>`}
+function homeAwards(){const w0=ymd(monday(new Date())),m0=ym(new Date());
+  const a=awardItems().filter(l=>(l.atype==="mvp"&&l.date>=w0)||(l.atype==="month"&&(l.date||"").startsWith(m0)));
+  const last=results.slice().sort((x,y)=>y.id.localeCompare(x.id))[0];
+  let h=a.map(medal).join("");
+  if(last&&last.at&&Date.now()-last.at<14*864e5)h=`<div class="medal" style="grid-column:1/-1"><div class="m">👑</div><div><div class="lb">${esc(last.id.replace("-","年"))}月の入賞</div><div class="nm">${esc((last.winners||[]).map(w=>uname(w.uid)).join("・"))}</div></div></div>`+h;
+  return h}
+
+/* ================= my page ================= */
+function renderMy(){
+  const b=balances(),R=ranking(),r=R.findIndex(x=>x.uid===me.uid);
+  $("myBal").textContent=fp(b[me.uid]||0);
+  $("myRank").textContent=r>=0?`${R.length}人中 ${r+1}位`:"";
+  $("mLbl").textContent=`${mon.getFullYear()}年${mon.getMonth()+1}月`;
+  $("myGain").textContent=sp(myGain(ym(mon)));
+  const m={top3:"毎月末、保持ポイント上位3人",threshold:`保持ポイントが${fp(S.threshold)}ptに届いた人`,both:`毎月末の上位3人と、${fp(S.threshold)}ptに届いた人`}[S.prizeMode];
+  $("prizeRule").innerHTML=`${esc(m)}にプレゼント${S.prizeMemo?`（${esc(S.prizeMemo)}）`:""}！ もらった人のポイントは0に戻り、それ以外の人は翌月に持ち越せます。`;
+  const ev=myEvents().sort((a,c)=>c.date.localeCompare(a.date));
+  $("myHist").innerHTML=ev.length?ev.slice(0,60).map(e=>`<div><span class="muted">${esc(e.date?md(e.date):"")}</span><span>${esc(e.label)}${e.live?"（集計中）":""}</span><span class="p ${e.pts>=0?"plus":"minus"}">${sp(e.pts)}</span></div>`).join(""):'<div class="empty" style="display:block">まだポイントの記録がありません</div>';
+  $("penP").classList.toggle("hide",!canLedger());
+  if(canLedger()){const P=ledger.filter(hidden).sort((a,c)=>(c.date||"").localeCompare(a.date||""));
+    $("penList").innerHTML=P.length?P.slice(0,80).map(l=>`<div><span class="muted">${esc(l.date?md(l.date):"")}</span><span>${esc(uname(l.uid))}：${esc(l.label)}</span><span class="p minus">${sp(+l.pts)}</span></div>`).join(""):'<p class="muted">減点の記録はありません</p>'}
+  $("allPts").innerHTML=R.map((x,i)=>`<div class="${x.uid===me.uid?"me":""}"><span>${i+1}. ${esc(uname(x.uid))}</span><span>${fp(x.pts)}pt</span></div>`).join("")||'<p class="muted">メンバーがいません</p>';
+}
+$("mPrev").onclick=()=>{mon.setMonth(mon.getMonth()-1);renderMy()};
+$("mNext").onclick=()=>{mon.setMonth(mon.getMonth()+1);renderMy()};
+
+/* ================= time battle royale ================= */
+$("fSlot").innerHTML=SLOTS.map(s=>`<option value="${s}">${slotLabel(s)}</option>`).join("");
+{const n=new Date();$("fSlot").value=pad(n.getHours())+":"+(n.getMinutes()<30?"00":"30");$("fDate").value=today();$("nDate").value=today();$("penDate").value=today();$("awDate").value=today()}
 function renderTbr(){
-  const e=new Date(wk);e.setDate(e.getDate()+6);
-  $("wkl").textContent=`${wk.getMonth()+1}/${wk.getDate()}（月）〜 ${e.getMonth()+1}/${e.getDate()}（日）`;
-  const rows=weekRows(),L=score(rows);
+  $("wkl").textContent=`${md(ymd(wk))}（月）〜 ${md(ymd(addD(wk,6)))}（日）`;
+  const rows=rowsOf(wk),L=score(rows);
   if(!L.length){$("podium").innerHTML="";$("floor").classList.add("hide");$("rank").innerHTML='<div class="empty">この週の記録はまだありません</div>'}
-  else{
-    $("floor").classList.remove("hide");
+  else{$("floor").classList.remove("hide");
     const top=[L[1],L[0],L[2]],cls=["p2","p1","p3"],no=[2,1,3];
     $("podium").innerHTML=top.map((x,i)=>x?`<div class="pd ${cls[i]}"><div class="slot">${esc(x.slot)}</div><div class="pt">${x.total.toFixed(1)}点</div><div class="blk">${no[i]}</div></div>`:"<div></div>").join("");
     const s=v=>v==null?"—":Math.round(v)+"秒";
     $("rank").innerHTML=L.map((x,i)=>`<div class="row"><div class="no">${i+1}</div><div class="sl">${esc(slotLabel(x.slot))}</div>
       <div class="bar">${x.pts.map((p,j)=>`<i class="c${j+1}" style="width:${p}%"></i>`).join("")}</div><div class="sc">${x.total.toFixed(1)}</div>
       <div class="det">生産性 ${x.prod==null?"—":yen(x.prod)}／人・OEPE ${s(x.oepe)}・R2P ${s(x.r2p)}・TTS ${s(x.tts)}（${x.n}日分）</div>
-      ${x.members.length||i<5?`<div class="who5">${i<5?`<span class="pt">+${PTS[i]}pt</span>`:""}${x.members.map(u=>`<span>${esc(uname(u))}</span>`).join("")}</div>`:""}</div>`).join("");
-  }
-  renderPoints();renderMem();
+      ${x.members.length||i<5?`<div class="who5">${i<5?`<span class="pt">+${PTS[i]}pt</span>`:""}${x.members.map(u=>`<span>${esc(uname(u))}</span>`).join("")}</div>`:""}</div>`).join("")}
   const so=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot));
-  $("log").innerHTML=so.length?so.map(r=>`<tr><td>${esc(r.date.slice(5).replace("-","/"))}</td><td>${esc(r.slot)}</td><td class="n">${yen(+r.sales||0)}</td><td class="n">${esc(r.crew)}</td>
+  $("log").innerHTML=so.length?so.map(r=>`<tr><td>${esc(md(r.date))}</td><td>${esc(r.slot)}</td><td class="n">${yen(+r.sales||0)}</td><td class="n">${esc(r.crew)}</td>
     <td class="n">${r.crew>0?yen(r.sales/r.crew):"—"}</td><td class="n">${esc(r.oepe??"—")}</td><td class="n">${esc(r.r2p??"—")}</td><td class="n">${esc(r.tts??"—")}</td>
     <td>${esc((r.members||[]).map(uname).join("、"))}</td><td>${esc(r.byName||"")}</td><td>${canWrite()?`<button class="del" data-id="${esc(r.id)}">削除</button>`:""}</td></tr>`).join(""):'<tr><td colspan="11" class="muted">記録なし</td></tr>';
+  renderMem();
 }
-$("prev").onclick=()=>{wk.setDate(wk.getDate()-7);renderTbr()};
-$("next").onclick=()=>{wk.setDate(wk.getDate()+7);renderTbr()};
+$("prev").onclick=()=>{wk=addD(wk,-7);renderTbr()};
+$("next").onclick=()=>{wk=addD(wk,7);renderTbr()};
 let sel=new Set(),crewTouched=false;
-function renderMem(){const L=users.filter(u=>u.active!==false&&u.id!=="admin").sort((a,b)=>(a.name||"").localeCompare(b.name||"","ja"));
-  $("fMem").innerHTML=L.length?L.map(u=>`<button type="button" data-u="${esc(u.uid)}" aria-pressed="${sel.has(u.uid)}">${esc(u.name)}</button>`).join(""):'<span class="muted">メンバー管理でクルーのアカウントを発行すると、ここに出ます</span>'}
+function renderMem(){const L=crew();
+  $("fMem").innerHTML=L.length?L.map(u=>`<button type="button" data-u="${esc(u.uid)}" aria-pressed="${sel.has(u.uid)}">${esc(u.name)}</button>`).join(""):'<span class="muted">管理画面でクルーのアカウントを発行すると、ここに出ます</span>'}
 $("fMem").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b)return;const u=b.dataset.u;sel.has(u)?sel.delete(u):sel.add(u);
   b.setAttribute("aria-pressed",sel.has(u));if(!crewTouched)$("fCrew").value=sel.size||""});
 $("fCrew").addEventListener("input",()=>crewTouched=$("fCrew").value!=="");
-const loadEntry=()=>{const r=tbr.find(x=>x.id===$("fDate").value+"_"+$("fSlot").value.replace(":",""));
+const curId=()=>$("fDate").value+"_"+$("fSlot").value.replace(":","");
+const loadEntry=()=>{const r=tbr.find(x=>x.id===curId());
   if(r){sel=new Set(r.members||[]);$("fSales").value=r.sales??"";$("fCrew").value=r.crew??"";$("fOepe").value=r.oepe??"";$("fR2p").value=r.r2p??"";$("fTts").value=r.tts??"";crewTouched=true;flash("msg","入力済みの記録を読み込みました（上書きできます）")}
   else{sel=new Set();crewTouched=false;["fSales","fCrew","fOepe","fR2p","fTts"].forEach(i=>$(i).value="")}renderMem()};
 $("fDate").addEventListener("change",loadEntry);$("fSlot").addEventListener("change",loadEntry);
 const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
 $("f").addEventListener("submit",async e=>{e.preventDefault();
-  const date=$("fDate").value,slot=$("fSlot").value,id=date+"_"+slot.replace(":","");
+  const date=$("fDate").value,slot=$("fSlot").value,id=curId();
   const d={date,slot,sales:num("fSales"),crew:num("fCrew"),oepe:num("fOepe"),r2p:num("fR2p"),tts:num("fTts"),members:[...sel],by:me.uid,byName:me.name,at:Date.now()};
-  try{await setDoc(doc(fs,"tbr",id),d);flash("msg",`${date.slice(5)} ${slot} を保存しました`);const i=SLOTS.indexOf(slot);if(i<SLOTS.length-1)$("fSlot").value=SLOTS[i+1];
-    const keep=new Set(sel);loadEntry();if(!tbr.find(x=>x.id===$("fDate").value+"_"+$("fSlot").value.replace(":",""))){sel=keep;$("fCrew").value=sel.size||"";crewTouched=false;renderMem()}}
+  try{await setDoc(doc(fs,"tbr",id),d);flash("msg",`${md(date)} ${slot} を保存しました`);
+    const i=SLOTS.indexOf(slot);if(i<SLOTS.length-1)$("fSlot").value=SLOTS[i+1];
+    const keep=new Set(sel);loadEntry();if(!tbr.find(x=>x.id===curId())){sel=keep;$("fCrew").value=sel.size||"";crewTouched=false;renderMem()}}
   catch(err){flash("msg","保存できませんでした（権限を確認してください）")}});
-const confirm2=(b,label,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";const t=b.textContent;b.textContent=label;setTimeout(()=>{b.dataset.ok="";b.textContent=t},3000);return}fn()};
 $("log").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"tbr",b.dataset.id)).catch(()=>flash("msg","削除できませんでした")))});
 
-/* ---- other initiatives ---- */
+/* ================= quiz ================= */
+let quizSets=[],qSel=null;
+const qKey=(m,w)=>`${m}_w${w}`;
+async function loadQuiz(){if(!me)return;
+  const n=new Date(),keys=[];for(const off of[-1,0])for(let w=1;w<=4;w++)keys.push(qKey(ym(new Date(n.getFullYear(),n.getMonth()+off,1)),w));
+  const out=[];
+  await Promise.all(keys.map(async k=>{try{const s=await getDoc(doc(fs,"quizQ",k));if(!s.exists())return;const q={...s.data(),key:k};
+    const end=q.endTs.toDate?q.endTs.toDate():new Date(q.endTs);q.end=end;q.open=new Date()>=(q.startTs.toDate?q.startTs.toDate():new Date(q.startTs));q.closed=new Date()>=end;
+    try{const a=await getDoc(doc(fs,"quizAns",k+"_"+me.uid));q.my=a.exists()?a.data():null}catch(e){q.my=null}
+    q.answered=!!q.my;
+    if(q.closed){try{const kk=await getDoc(doc(fs,"quizKeys",k));q.ans=kk.exists()?kk.data().answers:null}catch(e){q.ans=null}}
+    if(q.open)out.push(q)}catch(e){}}));
+  quizSets=out.sort((a,b)=>a.key.localeCompare(b.key));
+  if(!qSel||!quizSets.some(q=>q.key===qSel))qSel=(quizSets.find(q=>!q.closed)||quizSets[quizSets.length-1]||{}).key||null;
+  renderQuiz();if(tab==="home")renderHome();
+}
+const qName=k=>{const[m,w]=k.split("_w");return `${+m.slice(5)}月第${w}週`};
+function renderQuiz(){
+  $("qWeeks").innerHTML=quizSets.map(q=>`<button data-q="${esc(q.key)}" aria-pressed="${q.key===qSel}">${esc(qName(q.key))}${q.closed?"（終了）":q.answered?"（回答済）":""}</button>`).join("");
+  const q=quizSets.find(x=>x.key===qSel);
+  if(!q){$("qBody").innerHTML='<div class="empty">今出ているクイズはありません。月曜をお楽しみに！</div>';return}
+  const my=(q.my&&q.my.answers)||[],led=myEvents().find(l=>l.id===`quiz_${q.key}_${me.uid}`);
+  if(q.closed){
+    $("qBody").innerHTML=`<p style="font-weight:800;margin:0">${led?`結果：${fp(led.pts)}pt 獲得！`:"採点中です。結果をお待ちください"}</p>`+q.items.map((it,i)=>{const a=q.ans?q.ans[i]:null;
+      if(it.type==="mc")return `<div class="qcard"><span class="qn">Q${i+1}</span><div>${esc(it.q)}</div><div class="choices">${it.choices.map((c,j)=>`<label class="${a===j?"ok":my[i]===j?"ng":""}">${a===j?"✓":my[i]===j?"✗":"・"} ${esc(c)}</label>`).join("")}</div></div>`;
+      return `<div class="qcard"><span class="qn">Q${i+1}（記入）</span><div>${esc(it.q)}</div><div class="muted">あなたの答え：${esc(my[i]||"未回答")}</div>${a!=null?`<div style="font-weight:800">模範解答：${esc(a)}</div>`:""}</div>`}).join("");
+    return}
+  const endS=`${md(ymd(addD(q.end,-1)))}（日）まで`;
+  $("qBody").innerHTML=`<p class="muted" style="margin:0">締め切り：${esc(endS)}。送ったあとも締め切りまでは直せます。</p><form id="qf" class="list">`+q.items.map((it,i)=>
+    it.type==="mc"?`<div class="qcard"><span class="qn">Q${i+1}</span><div>${esc(it.q)}</div><div class="choices">${it.choices.map((c,j)=>`<label><input type="radio" name="q${i}" value="${j}"${my[i]===j?" checked":""}> ${esc(c)}</label>`).join("")}</div></div>`
+    :`<div class="qcard"><span class="qn">Q${i+1}（記入）</span><div>${esc(it.q)}</div><div class="form" style="padding:8px"><input name="q${i}" class="full" value="${esc(my[i]||"")}" maxlength="200"></div></div>`).join("")+
+    `<p><button class="btn">${q.answered?"答えを更新する":"回答を送る"}</button> <span class="msg" id="qMsg"></span></p></form>`;
+  $("qf").addEventListener("submit",async e=>{e.preventDefault();const fd=new FormData(e.target);
+    const answers=q.items.map((it,i)=>{const v=fd.get("q"+i);return it.type==="mc"?(v==null?null:+v):(v||"").trim()});
+    try{await setDoc(doc(fs,"quizAns",q.key+"_"+me.uid),{uid:me.uid,key:q.key,answers,at:Date.now()});flash("qMsg","送信しました！");q.my={answers};q.answered=true;renderQuiz()}
+    catch(err){flash("qMsg","送れませんでした（締め切りを過ぎたかもしれません）")}});
+}
+$("qWeeks").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){qSel=b.dataset.q;renderQuiz()}});
+
+/* ---- quiz admin: editor ---- */
+const firstMon=(m,w)=>{const d=parse(m+"-01");const x=addD(d,(8-d.getDay())%7);return addD(x,(w-1)*7)};
+let qzItems=[],qzAns=[];
+const blankItems=()=>[0,1,2,3,4].map(i=>({type:i<4?"mc":"text",q:"",choices:["","","",""]}));
+async function loadQz(){const m=$("qzMonth").value,w=$("qzWeek").value;if(!m)return;const k=qKey(m,w);
+  qzItems=blankItems();qzAns=[null,null,null,null,""];$("qzStart").value=ymd(firstMon(m,+w));
+  try{const s=await getDoc(doc(fs,"quizQ",k));if(s.exists()){const d=s.data();qzItems=d.items;$("qzStart").value=d.start||$("qzStart").value}}catch(e){}
+  try{const s=await getDoc(doc(fs,"quizKeys",k));if(s.exists())qzAns=s.data().answers}catch(e){}
+  renderQz();renderGrade()}
+function renderQz(){$("qzEdit").innerHTML=qzItems.map((it,i)=>`<div class="qcard" data-i="${i}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="qn">Q${i+1}</span>
+  <select data-k="type" style="min-height:40px;padding:4px 8px;border:2px solid var(--line);border-radius:12px;background:#fff"><option value="mc"${it.type==="mc"?" selected":""}>4択</option><option value="text"${it.type==="text"?" selected":""}>記入式</option></select></div>
+  <div class="form" style="padding:10px"><label class="full">問題<textarea data-k="q" rows="2">${esc(it.q)}</textarea></label>
+  ${it.type==="mc"?it.choices.map((c,j)=>`<label class="full" style="grid-template-columns:auto 1fr;align-items:center"><input type="radio" name="ok${i}" value="${j}" style="min-height:0;width:22px;height:22px"${qzAns[i]===j?" checked":""}><input data-c="${j}" value="${esc(c)}" placeholder="選択肢${j+1}（正解に●）"></label>`).join("")
+  :`<label class="full">模範解答<input data-k="ans" value="${esc(qzAns[i]??"")}"></label>`}</div></div>`).join("")}
+$("qzEdit").addEventListener("change",e=>{const c=e.target.closest("[data-i]");if(!c)return;const i=+c.dataset.i;
+  if(e.target.dataset.k==="type"){qzItems[i].type=e.target.value;qzAns[i]=e.target.value==="mc"?null:"";renderQz()}});
+function readQz(){document.querySelectorAll("#qzEdit [data-i]").forEach(c=>{const i=+c.dataset.i,it=qzItems[i];
+  it.q=c.querySelector('[data-k="q"]').value.trim();
+  if(it.type==="mc"){it.choices=[0,1,2,3].map(j=>c.querySelector(`[data-c="${j}"]`).value.trim());const r=c.querySelector(`input[name="ok${i}"]:checked`);qzAns[i]=r?+r.value:null}
+  else qzAns[i]=c.querySelector('[data-k="ans"]').value.trim()})}
+$("qzSave").onclick=async()=>{readQz();const m=$("qzMonth").value,w=$("qzWeek").value,st=$("qzStart").value;if(!m||!st)return flash("qzMsg","月と出題日を入れてください");
+  if(qzItems.some((it,i)=>!it.q||(it.type==="mc"&&(it.choices.some(c=>!c)||qzAns[i]==null))))return flash("qzMsg","空欄か、正解（●）の選び忘れがあります");
+  const k=qKey(m,w),s=parse(st),e=addD(s,7);
+  try{await setDoc(doc(fs,"quizQ",k),{start:st,startTs:Timestamp.fromDate(s),endTs:Timestamp.fromDate(e),items:qzItems});
+    await setDoc(doc(fs,"quizKeys",k),{endTs:Timestamp.fromDate(e),answers:qzAns});flash("qzMsg",`${qName(k)}を保存しました（${md(st)}から公開）`);loadQuiz()}
+  catch(err){flash("qzMsg","保存できませんでした")}};
+["qzMonth","qzWeek"].forEach(id=>$(id).addEventListener("change",loadQz));
+/* ---- quiz admin: grading ---- */
+let grAns=[],grOk={};
+async function renderGrade(){const m=$("qzMonth").value,w=$("qzWeek").value;if(!m)return;const k=qKey(m,w);
+  try{const s=await getDocs(query(collection(fs,"quizAns"),where("key","==",k)));grAns=s.docs.map(d=>d.data())}catch(e){grAns=[]}
+  grOk={};grAns.forEach(a=>grOk[a.uid]={...(a.textOk||{})});drawGrade(k)}
+function drawGrade(k){
+  if(!grAns.length){$("grBody").innerHTML=`<div class="empty">${esc(qName(k))}の回答はまだありません</div>`;return}
+  $("grBody").innerHTML=grAns.map(a=>{let mc=0;const rows=qzItems.map((it,i)=>{if(it.type==="mc"){if(a.answers[i]===qzAns[i])mc++;return ""}
+      return `<div class="g"><span>Q${i+1}：${esc(a.answers[i]||"未回答")}<br><span class="muted">模範：${esc(qzAns[i]||"")}</span></span><button data-g="${esc(a.uid)}" data-n="${i}" aria-pressed="${!!grOk[a.uid][i]}">○</button></div>`}).join("");
+    const tx=Object.values(grOk[a.uid]).filter(Boolean).length;
+    return `<div class="op"><div class="hd"><span style="font-size:16px;color:var(--ink)">${esc(uname(a.uid))}</span><span>4択 ${mc}問正解</span><span>合計 ${mc+tx}pt</span></div><div class="grade">${rows}</div></div>`}).join("")+
+    `<p><button class="btn" id="grGo">ポイント反映</button> <span class="msg" id="grMsg"></span></p>`;
+  $("grGo").onclick=async()=>{const st=$("qzStart").value;try{
+    await Promise.all(grAns.map(a=>{let c=0;qzItems.forEach((it,i)=>{if(it.type==="mc"?a.answers[i]===qzAns[i]:grOk[a.uid][i])c++});
+      return Promise.all([setDoc(doc(fs,"ledger",`quiz_${k}_${a.uid}`),{uid:a.uid,pts:c,kind:"quiz",label:`PDMクイズ ${qName(k)}（${c}/${qzItems.length}問）`,date:ymd(addD(parse(st),6)),at:Date.now()}),
+        updateDoc(doc(fs,"quizAns",`${k}_${a.uid}`),{textOk:grOk[a.uid]})])}));flash("grMsg",`${grAns.length}人分を反映しました`)}catch(e){flash("grMsg","反映できませんでした")}}}
+$("grBody").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const u=b.dataset.g,n=b.dataset.n;grOk[u][n]=!grOk[u][n];drawGrade(qKey($("qzMonth").value,$("qzWeek").value))});
+
+/* ================= opinion ================= */
+let opA="1",opK="意見";
+const tog=(id,set)=>$(id).addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;set(b.dataset.v);$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+tog("opAnon",v=>opA=v);tog("opKind",v=>opK=v);
+function renderOpForm(){const cur=$("opTo").value;const R=users.filter(u=>u.opRecv&&u.active!==false&&u.uid!==me.uid);
+  $("opTo").innerHTML=`<option value="all">全体あて</option>`+R.map(u=>`<option value="${esc(u.uid)}">${esc(u.name)}さん（${esc(POS[u.pos]||"")}）</option>`).join("");
+  if(cur&&[...$("opTo").options].some(o=>o.value===cur))$("opTo").value=cur}
+$("opf").addEventListener("submit",async e=>{e.preventDefault();const text=$("opText").value.trim();if(!text)return;
+  const d={kind:opK,to:$("opTo").value,text,at:Date.now(),date:today()};if(opA==="0"){d.uid=me.uid;d.name=me.name}
+  try{await setDoc(doc(fs,"opinions","o"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),d);$("opText").value="";flash("opMsg","送信しました。ありがとう！")}catch(err){flash("opMsg","送れませんでした")}});
+function renderOp(){if(!me)return;renderOpForm();
+  const L=Object.values(opinions).sort((a,b)=>(b.at||0)-(a.at||0));
+  const can=isAdmin()||me.opAll||me.opRecv||L.length;$("opInbox").classList.toggle("hide",!can);
+  $("opList").innerHTML=L.length?L.map(o=>`<div class="op"><div class="hd"><span class="bdg">${esc(o.kind)}</span><span>${o.uid?esc(o.name||uname(o.uid)):"匿名"}</span><span>→ ${o.to==="all"?"全体":esc(uname(o.to))}</span><span>${esc(md(o.date||today()))}</span></div><div class="tx">${esc(o.text)}</div>${isAdmin()?`<div><button class="del" data-op="${esc(o.id)}">削除</button></div>`:""}</div>`).join(""):'<div class="empty">まだ届いていません</div>';
+  if(tab==="home")renderHome()}
+$("opList").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"opinions",b.dataset.op)).catch(()=>{}))});
+
+/* ================= awards page ================= */
+function renderAward(){
+  const R=results.slice().sort((a,b)=>b.id.localeCompare(a.id));
+  $("resList").innerHTML=R.length?R.map(r=>`<div class="op"><div class="hd"><span style="font-size:17px;color:var(--ink);font-family:'Mochiy Pop One'">${esc(r.id.replace("-","年"))}月</span>${r.memo?`<span>${esc(r.memo)}</span>`:""}</div>
+    <div class="awd">${(r.winners||[]).map(w=>`<div class="medal"><div class="m${w.rank===2?" s":w.rank===3?" b":""}">${w.rank?w.rank+"位":"達成"}</div><div><div class="nm">${esc(uname(w.uid))}</div><div class="lb">${fp(w.pts)}pt</div></div></div>`).join("")}</div></div>`).join(""):'<div class="empty">まだ発表はありません</div>';
+  const A=awardItems();$("awList").innerHTML=A.length?A.slice(0,30).map(medal).join(""):'<div class="empty">まだ表彰はありません</div>';
+}
+
+/* ================= other initiatives ================= */
 function renderOther(){
   const it=inits.find(i=>i.id===tab);if(!it)return;
   $("oName").textContent=it.name;$("oDesc").textContent=it.desc||"";
   $("delInit").classList.toggle("hide",!isAdmin());$("nf").classList.toggle("hide",!canWrite());
   const L=notes.filter(n=>n.init===tab).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
-  $("notes").innerHTML=L.length?L.map(n=>`<div class="note"><div style="font-weight:800">${esc(n.date.slice(5).replace("-","/"))}</div>
-    <div style="white-space:pre-wrap">${esc(n.text)}<div class="muted">${esc(n.byName||"")}</div></div>${canWrite()?`<button class="del" data-n="${esc(n.id)}">削除</button>`:"<span></span>"}</div>`).join("")
+  const V=L.filter(n=>n.val!=null).slice(0,8);const mx=Math.max(...V.map(n=>Math.abs(n.val)),1);
+  $("oKpi").innerHTML=V.length?`<div class="muted" style="font-weight:800">最新（${esc(md(V[0].date))}）</div><div class="kpi">${esc(fp(V[0].val))}</div><div class="vbars">${V.slice().reverse().map(n=>`<div><span>${esc(md(n.date))}</span><i style="width:${Math.max(4,Math.abs(n.val)/mx*100)}%"></i><span class="n">${esc(fp(n.val))}</span></div>`).join("")}</div>`:"";
+  $("notes").innerHTML=L.length?L.map(n=>`<div class="note"><div style="font-weight:800">${esc(md(n.date))}</div>
+    <div style="white-space:pre-wrap">${n.val!=null?`<b>${esc(fp(n.val))}</b> `:""}${esc(n.text||"")}<div class="muted">${esc(n.byName||"")}</div></div>${canWrite()?`<button class="del" data-n="${esc(n.id)}">削除</button>`:"<span></span>"}</div>`).join("")
     :'<div class="empty">まだ結果がありません</div>';
 }
-$("nf").addEventListener("submit",async e=>{e.preventDefault();const text=$("nText").value.trim();if(!text)return;
-  try{await setDoc(doc(fs,"notes","n"+Date.now().toString(36)),{init:tab,date:$("nDate").value,text,by:me.uid,byName:me.name,at:Date.now()});$("nText").value=""}
+$("nf").addEventListener("submit",async e=>{e.preventDefault();const text=$("nText").value.trim(),val=num("nVal");if(!text&&val==null)return flash("nMsg","数値かメモを入れてください");
+  try{await setDoc(doc(fs,"notes","n"+Date.now().toString(36)),{init:tab,date:$("nDate").value,text,val,by:me.uid,byName:me.name,at:Date.now()});$("nText").value="";$("nVal").value=""}
   catch(err){flash("nMsg","追加できませんでした")}});
 $("notes").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"notes",b.dataset.n)).catch(()=>{}))});
 $("delInit").addEventListener("click",e=>confirm2(e.currentTarget,"もう一度押すと削除",()=>{deleteDoc(doc(fs,"inits",tab)).catch(()=>{});go("home")}));
-
-/* ---- admin ---- */
-function renderUsers(){
-  const L=users.slice().sort((a,b)=>(a.id||"").localeCompare(b.id||""));
-  $("users").innerHTML=L.map(u=>{const self=u.uid===me.uid;return `<tr><td>${esc(u.name)}</td><td>${esc(u.id)}</td>
-    <td>${self?esc(ROLE[u.role]):`<select data-role="${esc(u.uid)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${u.role===k?" selected":""}>${v}</option>`).join("")}</select>`}</td>
-    <td>${u.active===false?"停止中":"有効"}</td>
-    <td>${self?"":`<button class="btn ghost small" data-act="${esc(u.uid)}">${u.active===false?"再開":"停止"}</button>`}</td></tr>`}).join("")||'<tr><td colspan="5" class="muted">まだメンバーがいません</td></tr>';
-}
-$("users").addEventListener("change",e=>{const s=e.target.closest("[data-role]");if(s)updateDoc(doc(fs,"users",s.dataset.role),{role:s.value}).catch(()=>flash("uMsg","変更できませんでした"))});
-$("users").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const u=users.find(x=>x.uid===b.dataset.act);
-  updateDoc(doc(fs,"users",u.uid),{active:u.active===false}).catch(()=>flash("uMsg","変更できませんでした"))});
-$("uf").addEventListener("submit",async e=>{e.preventDefault();
-  const id=$("uId").value.trim().toLowerCase(),name=$("uName").value.trim(),pw=$("uPw").value,role=$("uRole").value;
-  try{const c=await createUserWithEmailAndPassword(sec,id+DOMAIN,pw);await signOut(sec);
-    await setDoc(doc(fs,"users",c.user.uid),{id,name,role,active:true});
-    flash("uMsg",`${name}さんのアカウントを発行しました（ID: ${id}）`);["uId","uName","uPw"].forEach(i=>$(i).value="")}
-  catch(err){flash("uMsg",err.code==="auth/email-already-in-use"?"そのIDはもう使われています":err.code==="auth/weak-password"?"パスワードは6文字以上にしてください":"発行できませんでした")}});
 $("af").addEventListener("submit",async e=>{e.preventDefault();const name=$("aName").value.trim();if(!name)return;const id="i"+Date.now().toString(36);
-  try{await setDoc(doc(fs,"inits",id),{name,desc:$("aDesc").value.trim(),at:Date.now()});$("aName").value="";$("aDesc").value="";go(id)}
-  catch(err){flash("aMsg","追加できませんでした")}});
+  try{await setDoc(doc(fs,"inits",id),{name,desc:$("aDesc").value.trim(),at:Date.now()});$("aName").value="";$("aDesc").value="";go(id)}catch(err){flash("aMsg","追加できませんでした")}});
+
+/* ================= admin ================= */
+$("aSeg").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
+  $("aSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("#vAdmin [data-p]").forEach(p=>p.classList.toggle("hide",p.dataset.p!==b.dataset.a));
+  if(b.dataset.a==="quiz")loadQz();if(b.dataset.a==="close")renderClose()});
+$("uPos").innerHTML=opts(POS,"crew");$("uTeam").innerHTML=opts(TEAM,"");
+{const n=new Date();$("qzMonth").value=ym(n);const p=new Date(n.getFullYear(),n.getMonth()-1,1);$("clMonth").value=ym(n.getDate()<8?p:n)}
+function renderAdmin(){if(!isAdmin())return;
+  const L=users.filter(u=>u.id!=="admin").sort((a,b)=>(a.id||"").localeCompare(b.id||""));
+  $("users").innerHTML=L.map(u=>`<div class="mcard" data-uid="${esc(u.uid)}"><div class="r1"><div><b style="font-size:17px">${esc(u.name)}</b> <span class="muted">ID: ${esc(u.id)}</span><div class="badges">${badges(u)}</div></div>
+    <button class="btn ghost small" data-act="1">${u.active===false?"再開する":"停止する"}</button></div>
+    <div class="sels"><select data-f="pos" aria-label="役職">${opts(POS,u.pos||"crew")}</select><select data-f="team" aria-label="チーム">${opts(TEAM,u.team||"")}</select><select data-f="role" aria-label="権限">${opts(ROLE,u.role||"viewer")}</select></div>
+    <div class="chk"><label><input type="checkbox" data-f="opRecv"${u.opRecv?" checked":""}>意見の宛先</label><label><input type="checkbox" data-f="opAll"${u.opAll?" checked":""}>全体あてを読める</label>${u.active===false?'<span class="minus">停止中</span>':""}</div></div>`).join("")||'<div class="empty">まだメンバーがいません</div>';
+  ["penWho","awWho","adjWho"].forEach(id=>{const v=$(id).value;$(id).innerHTML=memberOpts();if(v)$(id).value=v});
+  $("penBtns").innerHTML=(S.penalties||[]).map((p,i)=>`<button type="button" data-pen="${i}">${esc(p.label)} −${esc(fp(p.pts))}</button>`).join("")||'<span class="muted">「予定・設定」で減点の項目を作ってください</span>';
+  const v=$("awType").value;$("awType").innerHTML=`<option value="mvp">今週のMVP</option>`+(S.monthAwards||[]).map(a=>`<option value="m:${esc(a)}">${esc(a)}（月間）</option>`).join("");if(v)$("awType").value=v;
+  const Lg=ledger.filter(l=>l.kind!=="quiz").sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,40);
+  $("ledgerList").innerHTML=Lg.length?Lg.map(l=>`<div><span class="muted">${esc(l.date?md(l.date):"")}</span><span>${esc(uname(l.uid))}：${esc(l.label)}</span><span><span class="p ${l.pts>=0?"plus":"minus"}">${sp(+l.pts)}</span> ${l.kind==="reset"?"":`<button class="del" data-lg="${esc(l.id)}">取消</button>`}</span></div>`).join(""):'<p class="muted">まだありません</p>';
+}
+$("users").addEventListener("change",e=>{const c=e.target.closest("[data-uid]"),f=e.target.dataset.f;if(!c||!f)return;
+  updateDoc(doc(fs,"users",c.dataset.uid),{[f]:e.target.type==="checkbox"?e.target.checked:e.target.value}).catch(()=>flash("uMsg","変更できませんでした"))});
+$("users").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const uid=b.closest("[data-uid]").dataset.uid,u=users.find(x=>x.uid===uid);
+  updateDoc(doc(fs,"users",uid),{active:u.active===false}).catch(()=>{})});
+$("uf").addEventListener("submit",async e=>{e.preventDefault();
+  const id=$("uId").value.trim().toLowerCase(),name=$("uName").value.trim(),pw=$("uPw").value;
+  try{const c=await createUserWithEmailAndPassword(sec,id+DOMAIN,pw);await signOut(sec);
+    await setDoc(doc(fs,"users",c.user.uid),{id,name,role:$("uRole").value,pos:$("uPos").value,team:$("uTeam").value,active:true,opRecv:false,opAll:false});
+    flash("uMsg",`${name}さんを発行しました（ID: ${id}）`);["uId","uName","uPw"].forEach(i=>$(i).value="")}
+  catch(err){flash("uMsg",err.code==="auth/email-already-in-use"?"そのIDはもう使われています":err.code==="auth/weak-password"?"パスワードは6文字以上にしてください":"発行できませんでした")}});
+const addLedger=(d,id)=>setDoc(doc(fs,"ledger",id||("l"+Date.now().toString(36)+Math.random().toString(36).slice(2,5))),{...d,by:me.uid,at:Date.now()});
+$("penBtns").addEventListener("click",async e=>{const b=e.target.closest("[data-pen]");if(!b)return;const p=S.penalties[+b.dataset.pen],u=$("penWho").value;if(!u)return;
+  try{await addLedger({uid:u,pts:-Math.abs(+p.pts),kind:"penalty",label:p.label,date:$("penDate").value||today()});flash("penMsg",`${uname(u)}さん：${p.label} −${fp(p.pts)}pt`)}catch(err){flash("penMsg","反映できませんでした")}});
+$("awF").addEventListener("submit",async e=>{e.preventDefault();const t=$("awType").value,u=$("awWho").value;if(!u)return;
+  const label=t==="mvp"?"今週のMVP":t.slice(2);
+  try{await addLedger({uid:u,pts:+($("awPts").value||0),kind:"award",atype:t==="mvp"?"mvp":"month",label,cmt:$("awCmt").value.trim(),date:$("awDate").value||today()});$("awCmt").value="";flash("awMsg",`${uname(u)}さんを「${label}」で表彰しました`)}catch(err){flash("awMsg","できませんでした")}});
+$("adjF").addEventListener("submit",async e=>{e.preventDefault();const u=$("adjWho").value;if(!u)return;
+  try{await addLedger({uid:u,pts:+$("adjPts").value,kind:"adjust",label:$("adjLbl").value.trim(),date:today()});$("adjLbl").value="";$("adjPts").value="";flash("adjMsg","反映しました")}catch(err){flash("adjMsg","できませんでした")}});
+$("ledgerList").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(b)confirm2(b,"取消？",()=>deleteDoc(doc(fs,"ledger",b.dataset.lg)).catch(()=>{}))});
+
+/* ---- settings ---- */
+let penDraft=[],awDraft=[];
+function fillSettings(){
+  $("bossIn").value=S.boss||"";
+  $("schIn").innerHTML=DOW.map((d,i)=>`<label style="grid-template-columns:36px 1fr;align-items:center"><span style="font-family:'Mochiy Pop One'">${d}</span><input data-s="${i}" value="${esc(S.schedule[i]||"")}" maxlength="40"></label>`).join("");
+  penDraft=(S.penalties||[]).map(p=>({...p}));awDraft=[...(S.monthAwards||[])];drawPenEd();drawAwEd();
+  $("przMode").value=S.prizeMode;$("przTh").value=S.threshold;$("przMemo").value=S.prizeMemo||"";
+  renderAdmin()}
+function drawPenEd(){$("penEd").innerHTML=penDraft.map((p,i)=>`<div class="edrow"><input data-pl="${i}" value="${esc(p.label)}" placeholder="項目名"><input data-pp="${i}" type="number" step="0.5" value="${esc(p.pts)}" placeholder="pt"><button class="del" data-pr="${i}" aria-label="削除">✕</button></div>`).join("")}
+function drawAwEd(){$("awEd").innerHTML=awDraft.map((a,i)=>`<div class="edrow" style="grid-template-columns:1fr 40px"><input data-al="${i}" value="${esc(a)}" placeholder="賞の名前"><button class="del" data-ar="${i}" aria-label="削除">✕</button></div>`).join("")}
+$("penEd").addEventListener("input",e=>{const t=e.target;if(t.dataset.pl!=null)penDraft[+t.dataset.pl].label=t.value;if(t.dataset.pp!=null)penDraft[+t.dataset.pp].pts=+t.value});
+$("penEd").addEventListener("click",e=>{const b=e.target.closest("[data-pr]");if(b){penDraft.splice(+b.dataset.pr,1);drawPenEd()}});
+$("penAdd").onclick=()=>{penDraft.push({label:"",pts:1});drawPenEd()};
+$("awEd").addEventListener("input",e=>{const t=e.target;if(t.dataset.al!=null)awDraft[+t.dataset.al]=t.value});
+$("awEd").addEventListener("click",e=>{const b=e.target.closest("[data-ar]");if(b){awDraft.splice(+b.dataset.ar,1);drawAwEd()}});
+$("awAdd").onclick=()=>{awDraft.push("");drawAwEd()};
+const saveS=(patch,el,ok)=>setDoc(doc(fs,"settings","main"),{...S,...patch}).then(()=>flash(el,ok)).catch(()=>flash(el,"保存できませんでした"));
+$("penSave").onclick=()=>saveS({penalties:penDraft.filter(p=>p.label.trim()).map(p=>({label:p.label.trim(),pts:Math.abs(+p.pts||0)}))},"penEdMsg","保存しました");
+$("awSave").onclick=()=>saveS({monthAwards:awDraft.map(a=>a.trim()).filter(Boolean)},"awEdMsg","保存しました");
+$("bossF").addEventListener("submit",e=>{e.preventDefault();saveS({boss:$("bossIn").value.trim()},"bossMsgM","保存しました")});
+$("schF").addEventListener("submit",e=>{e.preventDefault();saveS({schedule:DOW.map((d,i)=>document.querySelector(`[data-s="${i}"]`).value.trim())},"schMsg","保存しました")});
+$("przF").addEventListener("submit",e=>{e.preventDefault();saveS({prizeMode:$("przMode").value,threshold:+$("przTh").value||0,prizeMemo:$("przMemo").value.trim()},"przMsg","保存しました")});
+
+/* ---- month close ---- */
+function winnersNow(){const R=ranking().filter(x=>x.pts>0),W=new Map();
+  if(S.prizeMode!=="threshold")R.slice(0,3).forEach((x,i)=>W.set(x.uid,{uid:x.uid,pts:x.pts,rank:i+1}));
+  if(S.prizeMode!=="top3")R.filter(x=>x.pts>=S.threshold).forEach(x=>{if(!W.has(x.uid))W.set(x.uid,{uid:x.uid,pts:x.pts,rank:0})});
+  return [...W.values()]}
+function renderClose(){const m=$("clMonth").value;if(!m)return;const done=results.find(r=>r.id===m);
+  if(done){$("clBody").innerHTML=`<p style="font-weight:800">${esc(m.replace("-","年"))}月は締め済みです：${esc((done.winners||[]).map(w=>uname(w.uid)+`（${fp(w.pts)}pt）`).join("、"))}</p><button class="btn ghost" id="clUndo">締めを取り消す</button> <span class="msg" id="clMsg"></span>`;
+    $("clUndo").onclick=e=>confirm2(e.currentTarget,"本当に取り消す？",async()=>{try{await Promise.all([deleteDoc(doc(fs,"results",m)),...(done.winners||[]).map(w=>deleteDoc(doc(fs,"ledger",`reset_${m}_${w.uid}`)))]);renderClose()}catch(err){flash("clMsg","取り消せませんでした")}});return}
+  const W=winnersNow();
+  $("clBody").innerHTML=`<div class="ptlist">${W.map(w=>`<div><span>${w.rank?w.rank+"位":"到達"} ${esc(uname(w.uid))}</span><span>${fp(w.pts)}pt → 0pt</span></div>`).join("")||'<p class="muted">対象者がいません</p>'}</div>
+    <p><button class="btn" id="clGo"${W.length?"":" disabled"}>この内容で締める</button> <span class="msg" id="clMsg"></span></p>`;
+  if(W.length)$("clGo").onclick=e=>confirm2(e.currentTarget,"もう一度押すと確定",async()=>{try{
+    await Promise.all(W.map(w=>setDoc(doc(fs,"ledger",`reset_${m}_${w.uid}`),{uid:w.uid,pts:-w.pts,kind:"reset",label:`${+m.slice(5)}月の入賞でリセット`,date:ymd(new Date()),by:me.uid,at:Date.now()})));
+    await setDoc(doc(fs,"results",m),{winners:W,mode:S.prizeMode,threshold:S.threshold,memo:S.prizeMemo||"",at:Date.now()});flash("clMsg","締めました！ホームと表彰ページに発表が出ます")}catch(err){flash("clMsg","できませんでした")}});
+}
+$("clMonth").addEventListener("change",renderClose);
 
 /* ---- password ---- */
 $("pf").addEventListener("submit",async e=>{e.preventDefault();
   try{await updatePassword(auth.currentUser,$("pPw").value);$("pPw").value="";flash("pMsg","変更しました")}
   catch(err){flash("pMsg",err.code==="auth/requires-recent-login"?"一度ログアウトして、ログインし直してから変更してください":"変更できませんでした")}});
+
+/* ================= render all ================= */
+function renderAll(){if(!me)return;renderTabs();
+  if(tab==="home")renderHome();if(tab==="my")renderMy();if(tab==="tbr")renderTbr();if(tab==="quiz")renderQuiz();if(tab==="op")renderOp();if(tab==="award")renderAward();
+  if(tab==="admin"){renderAdmin();if(!$("clBody").closest(".hide"))renderClose()}}
 </script>
 </body>
 </html>
