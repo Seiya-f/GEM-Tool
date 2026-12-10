@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEMチーム施策ボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* 明るくポップ：赤×黄色の掲示板。太い縁取り＋ずらし影のステッカー風カード */
+:root{--bg:#fff6d6;--ink:#2a1a12;--sub:#7a6256;--red:#e4002b;--yel:#ffc72c;--card:#fff;--line:#2a1a12;--mint:#3ec1a6;--blue:#4b8df8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(#ffd96b 1.6px,transparent 1.8px) 0 0/22px 22px;color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,4vw,40px) max(5vw,14px)}.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{line-height:1.2;margin:0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400}
+h2{font-size:clamp(22px,5vw,30px)}h3{font-size:19px}
+button,input,select,textarea{font:inherit;font-size:16px}.muted{color:var(--sub);font-size:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:2.5px solid var(--line);background:var(--red);color:#fff;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--line)}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.small{min-height:36px;padding:0 14px;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.hide{display:none!important}
+.panel{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);padding:clamp(16px,3vw,26px);margin-bottom:22px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:2px dashed #f0dcae;text-align:left;white-space:nowrap}th{font-size:13px;color:var(--sub)}.n{text-align:right;font-variant-numeric:tabular-nums}
+.form{background:#fffaf0;border:2px solid #f0dcae;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:800}
+.form input,.form select,.form textarea{min-height:46px;padding:8px 12px;border-radius:14px;border:2.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.form .full{grid-column:1/-1}.msg{font-size:14px;font-weight:700}
+.del{background:none;border:0;color:var(--red);cursor:pointer;min-height:36px;font-weight:800}
+.empty{background:#fffaf0;border:2.5px dashed #e9c97a;border-radius:18px;padding:26px;text-align:center;color:var(--sub);font-weight:700}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--red) radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.4px) 0 0/26px 26px}
+#login .box{background:#fff;border:3px solid var(--line);border-radius:28px;box-shadow:8px 8px 0 var(--line);padding:30px 26px;width:min(390px,100%);display:grid;gap:14px;position:relative}
+#login h1{font-size:28px;color:var(--red)}#login .badge{position:absolute;top:-22px;right:18px;background:var(--yel);border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-family:"Mochiy Pop One";font-size:14px;transform:rotate(6deg)}
+/* header + tabs */
+.top{background:var(--red);color:#fff;border-bottom:3px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:clamp(22px,5.5vw,36px);text-shadow:3px 3px 0 var(--line)}.who{display:inline-block;margin-top:6px;background:var(--yel);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,14px) 4px;scrollbar-width:none}
+.tab{flex:none;min-height:42px;padding:0 16px;border:2.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.tab[aria-selected=true]{background:var(--yel);transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+/* ranking */
+.wk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 20px}.wk strong{font-size:18px;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:6px 16px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;max-width:560px;margin:10px auto 26px}
+.pd{text-align:center}.pd .slot{font-family:"Mochiy Pop One";font-size:clamp(17px,4.4vw,26px);white-space:nowrap}.pd .pt{color:var(--sub);font-size:14px;font-weight:800}
+.pd .blk{margin-top:8px;border:3px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;font-family:"Mochiy Pop One";font-size:30px;display:grid;place-items:center}
+.p1 .blk{height:128px;background:var(--yel)}.p2 .blk{height:92px;background:#e9e4f5}.p3 .blk{height:66px;background:#ffb38a}
+.p1 .slot::before{content:"";display:block;width:44px;height:30px;margin:0 auto 4px;background:var(--yel);border:2.5px solid var(--line);clip-path:polygon(0 100%,0 20%,25% 55%,50% 0,75% 55%,100% 20%,100% 100%);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.floor{height:12px;background:var(--line);border-radius:6px;max-width:580px;margin:-26px auto 26px}
+.rank{display:grid;gap:10px}.row{display:grid;grid-template-columns:40px 92px minmax(0,1fr) 56px;gap:10px;align-items:center;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:3px 3px 0 var(--line)}
+.row .no{font-family:"Mochiy Pop One";font-size:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f3ecdc;border:2px solid var(--line)}
+.row:nth-child(1) .no{background:var(--yel)}.row:nth-child(2) .no{background:#e9e4f5}.row:nth-child(3) .no{background:#ffb38a}
+.row .sl{font-weight:800;white-space:nowrap;font-size:14px}.row .sc{font-family:"Mochiy Pop One";font-size:20px;text-align:right;color:var(--red)}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#f3ecdc;border:2px solid var(--line)}.bar i{display:block;height:100%}
+.det{font-size:13px;color:var(--sub);grid-column:2/-1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 0;font-weight:700}.legend b{display:inline-block;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--line);margin-right:4px;vertical-align:-2px}
+.c1{background:var(--red)}.c2{background:var(--yel)}.c3{background:var(--mint)}.c4{background:var(--blue)}
+.note{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:3px 3px 0 var(--line)}
+.note>div:first-child{font-family:"Mochiy Pop One"}
+@media (max-width:520px){.row{grid-template-columns:36px 78px minmax(0,1fr) 46px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="box" id="lf">
+    <span class="badge">GEM TEAM</span>
+    <h1>GEMチーム施策ボード</h1>
+    <p class="muted" style="margin:0">発行されたIDとパスワードでログインしてください</p>
+    <div class="form" style="padding:0;background:none;border:0">
+      <label class="full">ID<input id="lId" autocomplete="username" autocapitalize="off" required></label>
+      <label class="full">パスワード<input id="lPw" type="password" autocomplete="current-password" required></label>
+    </div>
+    <button class="btn">ログイン</button>
+    <span class="msg" id="lMsg" style="color:var(--red)"></span>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header class="top band" style="padding-bottom:14px"><div class="wrap">
+    <div><h1>GEMチーム施策ボード</h1><div class="who" id="who"></div></div>
+    <button class="btn ghost small" id="out">ログアウト</button>
+  </div></header>
+  <nav class="tabs" id="tabs"></nav>
+
+  <section id="vTbr" class="band"><div class="wrap"><div class="panel">
+    <h2>タイム・バトルロワイヤル</h2>
+    <p class="muted">30分ごとに「売上 ÷ 人数＝生産性」を出し、OEPE・R2P・TTSと合わせて週ごとに時間帯ランキングをつけます。</p>
+    <div class="wk"><button class="btn ghost" id="prev" aria-label="前の週">←</button><strong id="wkl"></strong><button class="btn ghost" id="next" aria-label="次の週">→</button></div>
+    <div id="podium" class="podium"></div><div class="floor" id="floor"></div>
+    <h3>ランキング</h3>
+    <div class="legend"><span><b class="c1"></b>生産性</span><span><b class="c2"></b>OEPE</span><span><b class="c3"></b>R2P</span><span><b class="c4"></b>TTS</span><span>各25点・100点満点</span></div>
+    <div id="rank" class="rank"></div>
+    <details style="margin-top:14px"><summary class="muted">点数のつけ方</summary><p class="muted">週の中で時間帯（30分枠）ごとに、生産性＝売上合計÷人数合計、OEPE・R2P・TTSは平均秒数を出します。生産性は高いほど、提供時間は短いほど上位。4項目それぞれ順位に応じて最大25点、合計100点です。</p></details>
+
+    </div><div id="tbrForm" class="panel">
+      <h3 style="margin:0 0 12px">結果を入力</h3>
+      <form class="form" id="f">
+        <label>日付<input type="date" id="fDate" required></label>
+        <label>時間帯<select id="fSlot"></select></label>
+        <label>売上（円）<input type="number" id="fSales" min="0" inputmode="numeric" required></label>
+        <label>人数<input type="number" id="fCrew" min="0.5" step="0.5" inputmode="decimal" required></label>
+        <label>OEPE（秒）<input type="number" id="fOepe" min="0" inputmode="numeric"></label>
+        <label>R2P（秒）<input type="number" id="fR2p" min="0" inputmode="numeric"></label>
+        <label>TTS（秒）<input type="number" id="fTts" min="0" inputmode="numeric"></label>
+        <div class="full"><button class="btn">保存</button> <span class="msg" id="msg"></span></div>
+      </form>
+    </div>
+    <div class="panel"><h3 style="margin:0 0 10px">この週の記録</h3>
+    <div class="scroll"><table><thead><tr><th>日付</th><th>時間帯</th><th class="n">売上</th><th class="n">人数</th><th class="n">生産性</th><th class="n">OEPE</th><th class="n">R2P</th><th class="n">TTS</th><th>入力者</th><th></th></tr></thead><tbody id="log"></tbody></table></div></div>
+  </div></section>
+
+  <section id="vOther" class="band hide"><div class="wrap"><div class="panel">
+    <h2 id="oName"></h2>
+    <p id="oDesc" style="white-space:pre-wrap"></p>
+    <form class="form" id="nf" style="margin:16px 0">
+      <label>日付<input type="date" id="nDate" required></label>
+      <label class="full">結果・メモ<textarea id="nText" rows="3" required></textarea></label>
+      <div class="full"><button class="btn">結果を追加</button> <span class="msg" id="nMsg"></span></div>
+    </form>
+    <div id="notes" class="rank"></div>
+    <p style="margin-top:20px"><button class="del hide" id="delInit">この施策タブを削除</button></p>
+  </div></div></section>
+
+  <section id="vAdmin" class="band hide"><div class="wrap"><div class="panel">
+    <h2 style="margin-bottom:12px">メンバー管理</h2>
+    <form class="form" id="uf">
+      <label>ID（英数字）<input id="uId" autocapitalize="off" pattern="[a-zA-Z0-9._\-]{2,20}" required></label>
+      <label>表示名<input id="uName" maxlength="20" required></label>
+      <label>初期パスワード（6文字以上）<input id="uPw" minlength="6" required></label>
+      <label>権限<select id="uRole"><option value="viewer">見るだけ</option><option value="editor">入力できる</option><option value="admin">管理者</option></select></label>
+      <div class="full"><button class="btn">アカウント発行</button> <span class="msg" id="uMsg"></span></div>
+    </form>
+    <div class="scroll" style="margin-top:16px"><table><thead><tr><th>表示名</th><th>ID</th><th>権限</th><th>状態</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+
+    </div><div class="panel"><h2 style="margin:0 0 12px">施策タブを追加</h2>
+    <form class="form" id="af">
+      <label class="full">施策名<input id="aName" maxlength="40" required></label>
+      <label class="full">内容・ルール<textarea id="aDesc" rows="4"></textarea></label>
+      <div class="full"><button class="btn">追加</button> <span class="msg" id="aMsg"></span></div>
+    </form>
+  </div></div></section>
+
+  <section id="vMe" class="band hide"><div class="wrap"><div class="panel">
+    <h2 style="margin-bottom:12px">パスワード変更</h2>
+    <form class="form" id="pf">
+      <label class="full">新しいパスワード（6文字以上）<input id="pPw" type="password" minlength="6" autocomplete="new-password" required></label>
+      <div class="full"><button class="btn">変更</button> <span class="msg" id="pMsg"></span></div>
+    </form>
+  </div></div></section>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,getDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyBSjSe_fYBYT2CF7LRoxvKc9522mGsF6kg",authDomain:"gem-mc-f2cb9.firebaseapp.com",projectId:"gem-mc-f2cb9",storageBucket:"gem-mc-f2cb9.firebasestorage.app",messagingSenderId:"282331065783",appId:"1:282331065783:web:c1b73eecdad9ca2cc88c32"};
+const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
+const sec=getAuth(initializeApp(cfg,"sec"));
+const DOMAIN="@gem.local",ROLE={viewer:"見るだけ",editor:"入力できる",admin:"管理者"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const SLOTS=[];for(let h=0;h<24;h++)for(const m of[0,30])SLOTS.push(pad(h)+":"+pad(m));
+const slotLabel=s=>{const[h,m]=s.split(":").map(Number);return s+"–"+(m?pad((h+1)%24)+":00":pad(h)+":30")};
+const flash=(el,t)=>{$(el).textContent=t;setTimeout(()=>{if($(el).textContent===t)$(el).textContent=""},5000)};
+$("fSlot").innerHTML=SLOTS.map(s=>`<option value="${s}">${slotLabel(s)}</option>`).join("");
+{const n=new Date();$("fSlot").value=pad(n.getHours())+":"+(n.getMinutes()<30?"00":"30");$("fDate").value=ymd(n);$("nDate").value=ymd(n)}
+
+let me=null,tbr=[],inits=[],notes=[],users=[],tab="tbr",unsubs=[];
+let wk=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d})();
+const isAdmin=()=>me&&me.role==="admin",canWrite=()=>me&&(me.role==="admin"||me.role==="editor");
+
+/* ---- login ---- */
+setPersistence(auth,browserLocalPersistence).catch(()=>{});
+$("lf").addEventListener("submit",async e=>{e.preventDefault();$("lMsg").textContent="";
+  const id=$("lId").value.trim().toLowerCase();
+  try{await signInWithEmailAndPassword(auth,id+DOMAIN,$("lPw").value)}catch(err){$("lMsg").textContent="IDかパスワードが違います"}});
+$("out").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];
+  if(!u){me=null;$("login").classList.remove("hide");$("app").classList.add("hide");return}
+  const id=u.email.replace(DOMAIN,"");
+  let prof=null;try{const s=await getDoc(doc(fs,"users",u.uid));prof=s.exists()?s.data():null}catch(e){}
+  if(id==="admin"&&!prof){prof={id,name:"管理者",role:"admin",active:true};setDoc(doc(fs,"users",u.uid),prof).catch(()=>{})}
+  if(id==="admin")prof={...prof,role:"admin",active:true};
+  if(!prof||prof.active===false){$("lMsg").textContent="このアカウントは使えません。管理者に確認してください";await signOut(auth);return}
+  me={uid:u.uid,...prof};
+  $("who").textContent=`${me.name}（${ROLE[me.role]||""}）`;
+  $("login").classList.add("hide");$("app").classList.remove("hide");
+  $("tbrForm").classList.toggle("hide",!canWrite());
+  const err=()=>flash("msg","データを読み込めませんでした");
+  unsubs.push(onSnapshot(collection(fs,"tbr"),s=>{tbr=s.docs.map(d=>({...d.data(),id:d.id}));renderTbr()},err));
+  unsubs.push(onSnapshot(collection(fs,"inits"),s=>{inits=s.docs.map(d=>({...d.data(),id:d.id}));renderTabs()},err));
+  unsubs.push(onSnapshot(collection(fs,"notes"),s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));if(tab.startsWith("i"))renderOther()},err));
+  if(isAdmin())unsubs.push(onSnapshot(collection(fs,"users"),s=>{users=s.docs.map(d=>({...d.data(),uid:d.id}));renderUsers()},()=>{}));
+  renderTabs();renderTbr();
+});
+
+/* ---- tabs ---- */
+function renderTabs(){
+  const t=[{id:"tbr",name:"タイム・バトルロワイヤル"},...inits.slice().sort((a,b)=>(a.at||0)-(b.at||0)).map(i=>({id:i.id,name:i.name}))];
+  if(isAdmin())t.push({id:"admin",name:"管理"});
+  t.push({id:"me",name:"パスワード"});
+  if(!t.some(x=>x.id===tab))tab="tbr";
+  $("tabs").innerHTML=t.map(x=>`<button class="tab" data-t="${esc(x.id)}" aria-selected="${x.id===tab}">${esc(x.name)}</button>`).join("");
+  $("vTbr").classList.toggle("hide",tab!=="tbr");$("vAdmin").classList.toggle("hide",tab!=="admin");$("vMe").classList.toggle("hide",tab!=="me");
+  $("vOther").classList.toggle("hide",!tab.startsWith("i"));if(tab.startsWith("i"))renderOther();
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){tab=b.dataset.t;renderTabs()}});
+
+/* ---- time battle royale ---- */
+function weekRows(){const a=ymd(wk),e=new Date(wk);e.setDate(e.getDate()+6);const b=ymd(e);return tbr.filter(r=>r.date>=a&&r.date<=b)}
+function score(rows){
+  const g={};for(const r of rows){const x=g[r.slot]||(g[r.slot]={slot:r.slot,sales:0,crew:0,o:[],r:[],t:[],n:0});x.sales+=+r.sales||0;x.crew+=+r.crew||0;x.n++;
+    if(r.oepe>0)x.o.push(+r.oepe);if(r.r2p>0)x.r.push(+r.r2p);if(r.tts>0)x.t.push(+r.tts)}
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+  const L=Object.values(g).map(x=>({slot:x.slot,n:x.n,prod:x.crew?x.sales/x.crew:null,oepe:avg(x.o),r2p:avg(x.r),tts:avg(x.t),pts:[0,0,0,0]}));
+  [["prod",-1],["oepe",1],["r2p",1],["tts",1]].forEach(([k,dir],i)=>{
+    const has=L.filter(x=>x[k]!=null).sort((a,b)=>dir*(a[k]-b[k]));const n=has.length;
+    has.forEach((x,j)=>{let r=j;while(r>0&&has[r-1][k]===x[k])r--;x.pts[i]=25*(n-r)/n})});
+  L.forEach(x=>x.total=x.pts.reduce((a,b)=>a+b,0));
+  return L.sort((a,b)=>b.total-a.total||a.slot.localeCompare(b.slot));
+}
+function renderTbr(){
+  const e=new Date(wk);e.setDate(e.getDate()+6);
+  $("wkl").textContent=`${wk.getMonth()+1}/${wk.getDate()}（月）〜 ${e.getMonth()+1}/${e.getDate()}（日）`;
+  const rows=weekRows(),L=score(rows);
+  if(!L.length){$("podium").innerHTML="";$("floor").classList.add("hide");$("rank").innerHTML='<div class="empty">この週の記録はまだありません</div>'}
+  else{
+    $("floor").classList.remove("hide");
+    const top=[L[1],L[0],L[2]],cls=["p2","p1","p3"],no=[2,1,3];
+    $("podium").innerHTML=top.map((x,i)=>x?`<div class="pd ${cls[i]}"><div class="slot">${esc(x.slot)}</div><div class="pt">${x.total.toFixed(1)}点</div><div class="blk">${no[i]}</div></div>`:"<div></div>").join("");
+    const s=v=>v==null?"—":Math.round(v)+"秒";
+    $("rank").innerHTML=L.map((x,i)=>`<div class="row"><div class="no">${i+1}</div><div class="sl">${esc(slotLabel(x.slot))}</div>
+      <div class="bar">${x.pts.map((p,j)=>`<i class="c${j+1}" style="width:${p}%"></i>`).join("")}</div><div class="sc">${x.total.toFixed(1)}</div>
+      <div class="det">生産性 ${x.prod==null?"—":yen(x.prod)}／人・OEPE ${s(x.oepe)}・R2P ${s(x.r2p)}・TTS ${s(x.tts)}（${x.n}日分）</div></div>`).join("");
+  }
+  const so=rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot));
+  $("log").innerHTML=so.length?so.map(r=>`<tr><td>${esc(r.date.slice(5).replace("-","/"))}</td><td>${esc(r.slot)}</td><td class="n">${yen(+r.sales||0)}</td><td class="n">${esc(r.crew)}</td>
+    <td class="n">${r.crew>0?yen(r.sales/r.crew):"—"}</td><td class="n">${esc(r.oepe??"—")}</td><td class="n">${esc(r.r2p??"—")}</td><td class="n">${esc(r.tts??"—")}</td>
+    <td>${esc(r.byName||"")}</td><td>${canWrite()?`<button class="del" data-id="${esc(r.id)}">削除</button>`:""}</td></tr>`).join(""):'<tr><td colspan="10" class="muted">記録なし</td></tr>';
+}
+$("prev").onclick=()=>{wk.setDate(wk.getDate()-7);renderTbr()};
+$("next").onclick=()=>{wk.setDate(wk.getDate()+7);renderTbr()};
+const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
+$("f").addEventListener("submit",async e=>{e.preventDefault();
+  const date=$("fDate").value,slot=$("fSlot").value,id=date+"_"+slot.replace(":","");
+  const d={date,slot,sales:num("fSales"),crew:num("fCrew"),oepe:num("fOepe"),r2p:num("fR2p"),tts:num("fTts"),by:me.uid,byName:me.name,at:Date.now()};
+  try{await setDoc(doc(fs,"tbr",id),d);flash("msg",`${date.slice(5)} ${slot} を保存しました`);["fSales","fCrew","fOepe","fR2p","fTts"].forEach(i=>$(i).value="");
+    const i=SLOTS.indexOf(slot);if(i<SLOTS.length-1)$("fSlot").value=SLOTS[i+1]}
+  catch(err){flash("msg","保存できませんでした（権限を確認してください）")}});
+const confirm2=(b,label,fn)=>{if(b.dataset.ok!=="1"){b.dataset.ok="1";const t=b.textContent;b.textContent=label;setTimeout(()=>{b.dataset.ok="";b.textContent=t},3000);return}fn()};
+$("log").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"tbr",b.dataset.id)).catch(()=>flash("msg","削除できませんでした")))});
+
+/* ---- other initiatives ---- */
+function renderOther(){
+  const it=inits.find(i=>i.id===tab);if(!it)return;
+  $("oName").textContent=it.name;$("oDesc").textContent=it.desc||"";
+  $("delInit").classList.toggle("hide",!isAdmin());$("nf").classList.toggle("hide",!canWrite());
+  const L=notes.filter(n=>n.init===tab).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0));
+  $("notes").innerHTML=L.length?L.map(n=>`<div class="note"><div style="font-weight:800">${esc(n.date.slice(5).replace("-","/"))}</div>
+    <div style="white-space:pre-wrap">${esc(n.text)}<div class="muted">${esc(n.byName||"")}</div></div>${canWrite()?`<button class="del" data-n="${esc(n.id)}">削除</button>`:"<span></span>"}</div>`).join("")
+    :'<div class="empty">まだ結果がありません</div>';
+}
+$("nf").addEventListener("submit",async e=>{e.preventDefault();const text=$("nText").value.trim();if(!text)return;
+  try{await setDoc(doc(fs,"notes","n"+Date.now().toString(36)),{init:tab,date:$("nDate").value,text,by:me.uid,byName:me.name,at:Date.now()});$("nText").value=""}
+  catch(err){flash("nMsg","追加できませんでした")}});
+$("notes").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)confirm2(b,"本当に削除？",()=>deleteDoc(doc(fs,"notes",b.dataset.n)).catch(()=>{}))});
+$("delInit").addEventListener("click",e=>confirm2(e.currentTarget,"もう一度押すと削除",()=>{deleteDoc(doc(fs,"inits",tab)).catch(()=>{});tab="tbr";renderTabs()}));
+
+/* ---- admin ---- */
+function renderUsers(){
+  const L=users.slice().sort((a,b)=>(a.id||"").localeCompare(b.id||""));
+  $("users").innerHTML=L.map(u=>{const self=u.uid===me.uid;return `<tr><td>${esc(u.name)}</td><td>${esc(u.id)}</td>
+    <td>${self?esc(ROLE[u.role]):`<select data-role="${esc(u.uid)}">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}"${u.role===k?" selected":""}>${v}</option>`).join("")}</select>`}</td>
+    <td>${u.active===false?"停止中":"有効"}</td>
+    <td>${self?"":`<button class="btn ghost small" data-act="${esc(u.uid)}">${u.active===false?"再開":"停止"}</button>`}</td></tr>`}).join("")||'<tr><td colspan="5" class="muted">まだメンバーがいません</td></tr>';
+}
+$("users").addEventListener("change",e=>{const s=e.target.closest("[data-role]");if(s)updateDoc(doc(fs,"users",s.dataset.role),{role:s.value}).catch(()=>flash("uMsg","変更できませんでした"))});
+$("users").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const u=users.find(x=>x.uid===b.dataset.act);
+  updateDoc(doc(fs,"users",u.uid),{active:u.active===false}).catch(()=>flash("uMsg","変更できませんでした"))});
+$("uf").addEventListener("submit",async e=>{e.preventDefault();
+  const id=$("uId").value.trim().toLowerCase(),name=$("uName").value.trim(),pw=$("uPw").value,role=$("uRole").value;
+  try{const c=await createUserWithEmailAndPassword(sec,id+DOMAIN,pw);await signOut(sec);
+    await setDoc(doc(fs,"users",c.user.uid),{id,name,role,active:true});
+    flash("uMsg",`${name}さんのアカウントを発行しました（ID: ${id}）`);["uId","uName","uPw"].forEach(i=>$(i).value="")}
+  catch(err){flash("uMsg",err.code==="auth/email-already-in-use"?"そのIDはもう使われています":err.code==="auth/weak-password"?"パスワードは6文字以上にしてください":"発行できませんでした")}});
+$("af").addEventListener("submit",async e=>{e.preventDefault();const name=$("aName").value.trim();if(!name)return;const id="i"+Date.now().toString(36);
+  try{await setDoc(doc(fs,"inits",id),{name,desc:$("aDesc").value.trim(),at:Date.now()});$("aName").value="";$("aDesc").value="";tab=id;renderTabs()}
+  catch(err){flash("aMsg","追加できませんでした")}});
+
+/* ---- password ---- */
+$("pf").addEventListener("submit",async e=>{e.preventDefault();
+  try{await updatePassword(auth.currentUser,$("pPw").value);$("pPw").value="";flash("pMsg","変更しました")}
+  catch(err){flash("pMsg",err.code==="auth/requires-recent-login"?"一度ログアウトして、ログインし直してから変更してください":"変更できませんでした")}});
+</script>
+</body>
+</html>
